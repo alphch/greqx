@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/greg.png">
+<title>greg@greqx</title>
+<style>
+  *{box-sizing:border-box;}
+  html,body{
+    height:100%; margin:0;
+    background:#0c0c0c;
+    display:flex; align-items:center; justify-content:center;
+    font-family: ui-monospace, "JetBrains Mono", "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace;
+  }
+  .term{
+    width:min(92vw, 820px);
+    max-height:88vh;
+    background:#0c0c0c;
+    border:1px solid #2a2a2a;
+    border-radius:8px;
+    box-shadow:0 20px 60px rgba(0,0,0,.5);
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+  }
+  .bar{
+    display:flex; align-items:center; gap:8px;
+    padding:10px 14px;
+    background:#161616;
+    border-bottom:1px solid #2a2a2a;
+  }
+  .bar .dot{width:11px; height:11px; border-radius:50%;}
+  .dot.r{background:#ff5f56;}
+  .dot.y{background:#ffbd2e;}
+  .dot.g{background:#27c93f;}
+  .bar .title{
+    flex:1; text-align:center;
+    color:#777; font-size:12.5px;
+    margin-right:38px;
+  }
+  .body{
+    padding:20px 22px 24px;
+    overflow-y:auto;
+    color:#d8d8d8;
+    font-size:14.5px;
+    line-height:1.5;
+    white-space:pre-wrap;
+  }
+  .body p{margin:0;}
+  .ln{line-height:1.5;}
+  .prompt{color:#6ab0f3;}
+  .prompt .user{color:#5fd97a;}
+  .prompt .at, .prompt .colon{color:#777;}
+  .prompt .path{color:#6ab0f3;}
+  .prompt .dollar{color:#d8d8d8;}
+  .cmd{color:#fff;}
+  .out{color:#b7b7b7; margin-bottom:0.9em;}
+  .out a{color:#6ab0f3; text-decoration:none;}
+  .out a:hover{text-decoration:underline;}
+  .out b{color:#fff; font-weight:600;}
+  .cursor{
+    display:inline-block;
+    width:8px; height:1em;
+    background:#d8d8d8;
+    vertical-align:-0.15em;
+    margin-left:2px;
+    animation:blink 1s step-end infinite;
+  }
+  @keyframes blink{50%{opacity:0;}}
+  @media (prefers-reduced-motion: reduce){ .cursor{animation:none;} }
+
+  .body::-webkit-scrollbar{width:8px;}
+  .body::-webkit-scrollbar-thumb{background:#2a2a2a; border-radius:4px;}
+</style>
+</head>
+<body>
+
+<div class="term" role="group" aria-label="terminal">
+  <div class="bar">
+    <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+    <span class="title">greg@greqx: ~</span>
+  </div>
+
+  <div class="body">
+    <p class="ln"><span class="prompt"><span class="user">greg</span><span class="at">@</span>greqx<span class="colon">:</span><span class="path">~</span><span class="dollar">$</span></span> <span class="cmd">whoami</span></p>
+    <p class="out">Hi! I'm Greg, I develop software!
+I mainly use C++, and sometimes Python, Go.
+I want to learn machine learning, and I'm already making progress.</p>
+    <p class="ln"><span class="prompt"><span class="user">greg</span><span class="at">@</span>greqx<span class="colon">:</span><span class="path">~</span><span class="dollar">$</span></span> <span class="cmd">cat stack.txt</span></p>
+    <p class="out">C++ - system level and performance
+Go - backend, console utilities
+Python - automation, scripts, ML
+Omarchy - main system</p>
+    <p class="ln"><span class="prompt"><span class="user">greg</span><span class="at">@</span>greqx<span class="colon">:</span><span class="path">~</span><span class="dollar">$</span></span> <span class="cmd">ls projects/</span></p>
+    <p class="out">midia/
+overwinlay/
+32tun/</p>
+    <p class="ln"><span class="prompt"><span class="user">greg</span><span class="at">@</span>greqx<span class="colon">:</span><span class="path">~</span><span class="dollar">$</span></span> <span class="cmd">cat contact.txt</span></p>
+    <p class="out">email:  <a href="mailto:hello@greqx.site">greqwx@icloud.com</a>
+github: <a href="https://github.com/greqwx" target="_blank" rel="noopener">github.com/greqx</a></p>
+    <p class="ln"><span class="prompt"><span class="user">greg</span><span class="at">@</span>greqx<span class="colon">:</span><span class="path">~</span><span class="dollar">$</span></span> <span class="cursor"></span></p>
+  </div>
+</div>
+
+</body>
+</html>
