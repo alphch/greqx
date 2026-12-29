@@ -1,3 +1,3 @@
-## greg's site
-hi its my site
-license mit
+## сайт greg
+привте это мой сайт
+лицензия mit
