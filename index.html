@@ -45,7 +45,8 @@
     color:#d8d8d8;
     font-size:14.5px;
     line-height:1.5;
-    white-space:pre-wrap;
+    white-space:normal;
+    min-height:min(58vh, 400px);
   }
   .body p{margin:0;}
   .ln{line-height:1.5;}
@@ -55,7 +56,8 @@
   .prompt .path{color:#6ab0f3;}
   .prompt .dollar{color:#d8d8d8;}
   .cmd{color:#fff;}
-  .out{color:#b7b7b7; margin-bottom:0.9em;}
+  .live .cmd{margin-left:0.6ch;}
+  .out{color:#b7b7b7; margin-bottom:0.9em; white-space:pre-wrap;}
   .out a{color:#6ab0f3; text-decoration:none;}
   .out a:hover{text-decoration:underline;}
   .out b{color:#fff; font-weight:600;}
@@ -64,7 +66,7 @@
     width:8px; height:1em;
     background:#d8d8d8;
     vertical-align:-0.15em;
-    margin-left:2px;
+    margin-left:1px;
     animation:blink 1s step-end infinite;
   }
   @keyframes blink{50%{opacity:0;}}
@@ -72,6 +74,25 @@
 
   .body::-webkit-scrollbar{width:8px;}
   .body::-webkit-scrollbar-thumb{background:#2a2a2a; border-radius:4px;}
+
+  /* neofetch */
+  .ff{display:flex; gap:24px; align-items:flex-start; margin-bottom:.9em; white-space:normal;}
+  .ff .logo{white-space:pre; font-size:min(48px, 5.3vh); line-height:1.02; flex:none;}
+  .ff .info{font-size:14px; line-height:1.55; min-width:0; max-width:100%;}
+  .ff .row{display:grid; grid-template-columns:12ch 1fr;}
+  .ff .head{color:#5fd97a;}
+  .ff .head .at{color:#777;}
+  .ff .rule{color:#333;}
+  .ff .k{color:#6ab0f3; font-weight:600;}
+  .ff .v{color:#d8d8d8;}
+  .ff .sw{display:inline-block; width:1.2ch; height:1em; vertical-align:-0.15em; margin-right:2px;}
+  @media (max-width:560px){
+    .ff{flex-direction:column; align-items:stretch; gap:16px;}
+    .ff .logo{font-size:min(27px, 6vh);}
+  }
+  @media (max-width:600px){
+    .body{font-size:13.5px;}
+  }
 </style>
 </head>
 <body>
@@ -82,26 +103,173 @@
     <span class="title">greg@greqx: ~</span>
   </div>
 
-  <div class="body">
-    <p class="ln"><span class="prompt"><span class="user">greg</span><span class="at">@</span>greqx<span class="colon">:</span><span class="path">~</span><span class="dollar">$</span></span> <span class="cmd">whoami</span></p>
-    <p class="out">Привет! Я Greg, я делаю программное обеспечение!
-В основном я использую C++, а также Go и Python.
-Хочу изучить машинное обучение. Уже есть прогресс.</p>
-    <p class="ln"><span class="prompt"><span class="user">greg</span><span class="at">@</span>greqx<span class="colon">:</span><span class="path">~</span><span class="dollar">$</span></span> <span class="cmd">cat stack.txt</span></p>
-    <p class="out">C++ - системный уровень и основа
-Go - бекенд, CLI/TUI
-Python - автоматизация, ML, скрипты
-Omarchy - главная система</p>
-    <p class="ln"><span class="prompt"><span class="user">greg</span><span class="at">@</span>greqx<span class="colon">:</span><span class="path">~</span><span class="dollar">$</span></span> <span class="cmd">ls projects/</span></p>
-    <p class="out">pcmx/
-midia/
-32tun/</p>
-    <p class="ln"><span class="prompt"><span class="user">greg</span><span class="at">@</span>greqx<span class="colon">:</span><span class="path">~</span><span class="dollar">$</span></span> <span class="cmd">cat contact.txt</span></p>
-    <p class="out">email:  <a href="mailto:hello@greqx.site">greqwx@icloud.com</a>
-github: <a href="https://github.com/greqwx" target="_blank" rel="noopener">github.com/greqx</a></p>
-    <p class="ln"><span class="prompt"><span class="user">greg</span><span class="at">@</span>greqx<span class="colon">:</span><span class="path">~</span><span class="dollar">$</span></span> <span class="cursor"></span></p>
-  </div>
+  <div class="body" id="body"></div>
 </div>
+
+<script>
+(function(){
+  const body = document.getElementById('body');
+
+  const PROMPT = '<span class="prompt"><span class="user">greg</span><span class="at">@</span>greqx<span class="colon">:</span><span class="path">~</span><span class="dollar">$</span></span>';
+  const SCRIPT = ['neofetch', 'whoami', 'cat stack.txt', 'cat projects.txt', 'cat contact.txt'];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const sleep = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const scrollDown = () => { body.scrollTop = body.scrollHeight; };
+
+  /* строка с курсором, в которую печатает "пользователь" */
+  let live = null;
+
+  function newLive(){
+    const el = document.createElement('div');
+    el.className = 'ln live';
+    el.innerHTML = PROMPT + '<span class="cmd"></span><span class="cursor" aria-hidden="true"></span>';
+    body.appendChild(el);
+    live = el;
+    scrollDown();
+  }
+
+  function out(html){
+    const p = document.createElement('p');
+    p.className = 'out';
+    p.innerHTML = html;
+    body.insertBefore(p, live);
+    scrollDown();
+  }
+
+  /* файлы */
+  const files = {
+    'contact.txt':
+      'email:  <a href="mailto:hello@greqx.site">greqwx@icloud.com</a>\n' +
+      'github: <a href="https://github.com/greqwx" target="_blank" rel="noopener">github.com/greqx</a>',
+    'projects.txt':
+      'pcmx\n' +
+      'midia\n' +
+      '32tun',
+    'stack.txt':
+      'C++ - системный уровень и основа\n' +
+      'Go - бекенд, CLI/TUI\n' +
+      'Python - автоматизация, ML, скрипты\n' +
+      'Omarchy - главная система'
+  };
+
+  /* neofetch */
+  const LOGO = [
+    '  ▄▄▄▄▄▄▄ ',
+    ' █████████',
+    '███▀   ▀▀ ',
+    '███       ',
+    '███  ▄▄▄▄▄',
+    '███  █████',
+    '███▄   ███',
+    ' █████████',
+    '  ▀▀▀▀▀▀▀ '
+  ];
+
+  function gradient(i, n){
+    const a = [0x5f,0xd9,0x7a], b = [0x6a,0xb0,0xf3];
+    const t = n > 1 ? i / (n - 1) : 0;
+    return 'rgb(' + a.map((v, k) => Math.round(v + (b[k] - v) * t)).join(',') + ')';
+  }
+
+  function neofetch(){
+    const rows = [
+      ['OS',         'Omarchy Linux (Arch)'],
+      ['Host',       'B365M DS3H'],
+      ['Kernel',     '6.12.4-arch1-1'],
+      ['Uptime',     '3 hours, 26 mins'],
+      ['Packages',   '1187 (pacman), 12 (flatpak)'],
+      ['Shell',      'zsh 5.9'],
+      ['Resolution', screen.width + 'x' + screen.height],
+      ['DE',         'Hyprland'],
+      ['WM',         'Hyprland (Wayland)'],
+      ['Terminal',   'kitty'],
+      ['CPU',        'Intel Core i3-9100F (4) @ 3.60GHz'],
+      ['GPU',        'NVIDIA GeForce GTX 1650'],
+      ['Memory',     '6.1GiB / 15.6GiB'],
+      ['Disk',       '214G / 931G (23%)'],
+      ['Locale',     'ru_RU.UTF-8']
+    ];
+
+    const logo = LOGO.map((l, i) =>
+      '<span style="color:' + gradient(i, LOGO.length) + '">' + l + '</span>'
+    ).join('\n');
+
+    const info = rows.map(([k, v]) =>
+      '<div class="row"><span class="k">' + k + '</span><span class="v">' + esc(v) + '</span></div>'
+    ).join('');
+
+    const swatch = ['#ff5f56','#ffbd2e','#5fd97a','#6ab0f3','#c792ea','#2ac3de']
+      .map(c => '<span class="sw" style="background:' + c + '"></span>').join('');
+
+    const el = document.createElement('div');
+    el.className = 'ff';
+    el.innerHTML =
+      '<div class="logo">' + logo + '</div>' +
+      '<div class="info">' +
+        '<div class="head">greg<span class="at">@</span>greqx</div>' +
+        '<div class="rule">───────────</div>' +
+        info +
+        '<div style="margin-top:4px">' + swatch + '</div>' +
+      '</div>';
+    body.insertBefore(el, live);
+    scrollDown();
+  }
+
+  /* команды */
+  const commands = {
+    neofetch,
+    whoami(){
+      out('Привет! Я Greg, я делаю программное обеспечение!\n' +
+          'В основном я использую C++, а также Go и Python.\n' +
+          'Хочу изучить машинное обучение. Уже есть прогресс.');
+    },
+    cat(arg){
+      const name = (arg || '').replace(/^\.\//, '').replace(/^~\//, '').replace(/\/+$/, '');
+      if(files[name]) return out(files[name]);
+      out('<span style="color:#ff7b72">cat: ' + esc(arg) + ': No such file or directory</span>');
+    }
+  };
+  commands['fastfetch'] = commands.neofetch;
+  commands['ff'] = commands.neofetch;
+
+  function execute(text){
+    const parts = text.split(/\s+/);
+    const name = parts[0].toLowerCase();
+    const rest = text.slice(parts[0].length).trim();
+    if(commands[name]) commands[name](rest);
+  }
+
+  /* автопечать */
+  async function typeCommand(text){
+    const cmd = live.querySelector('.cmd');
+
+    for(const ch of text){
+      cmd.textContent += ch;
+      scrollDown();
+      // быстрее обычного человека: ~35-60 мс на символ
+      await sleep(34 + Math.random() * 26);
+    }
+
+    await sleep(280);
+
+    live.querySelector('.cursor').remove();
+    newLive();
+    execute(text);
+
+    await sleep(700 + Math.random() * 400);
+  }
+
+  async function play(){
+    await sleep(500);
+    for(const cmd of SCRIPT) await typeCommand(cmd);
+  }
+
+  newLive();
+  play();
+})();
+</script>
 
 </body>
 </html>
