@@ -1,275 +1,291 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greg</title>
+<meta name="description" content="Портфолио Greg: C++, Go, Python. Терминальный торрент-клиент gorrent, плеер pcmx, трансформер midia и другие проекты.">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0f0d0b">
+<meta property="og:title" content="Greg">
+<meta property="og:description" content="Терминальный торрент-клиент, музыкальный плеер, VPN-клиент и трансформер, который пишет фортепианные лупы.">
+<meta property="og:type" content="website">
 <link rel="icon" href="assets/greg.png">
-<title>greg@greqx</title>
-<style>
-  *{box-sizing:border-box;}
-  html,body{
-    height:100%; margin:0;
-    background:#0c0c0c;
-    display:flex; align-items:center; justify-content:center;
-    font-family: ui-monospace, "JetBrains Mono", "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace;
-  }
-  .term{
-    width:min(92vw, 820px);
-    max-height:88vh;
-    background:#0c0c0c;
-    border:1px solid #2a2a2a;
-    border-radius:8px;
-    box-shadow:0 20px 60px rgba(0,0,0,.5);
-    overflow:hidden;
-    display:flex;
-    flex-direction:column;
-  }
-  .bar{
-    display:flex; align-items:center; gap:8px;
-    padding:10px 14px;
-    background:#161616;
-    border-bottom:1px solid #2a2a2a;
-  }
-  .bar .dot{width:11px; height:11px; border-radius:50%;}
-  .dot.r{background:#ff5f56;}
-  .dot.y{background:#ffbd2e;}
-  .dot.g{background:#27c93f;}
-  .bar .title{
-    flex:1; text-align:center;
-    color:#777; font-size:12.5px;
-    margin-right:38px;
-  }
-  .body{
-    padding:20px 22px 24px;
-    overflow-y:auto;
-    color:#d8d8d8;
-    font-size:14.5px;
-    line-height:1.5;
-    white-space:normal;
-    min-height:min(58vh, 400px);
-  }
-  .body p{margin:0;}
-  .ln{line-height:1.5;}
-  .prompt{color:#6ab0f3;}
-  .prompt .user{color:#5fd97a;}
-  .prompt .at, .prompt .colon{color:#777;}
-  .prompt .path{color:#6ab0f3;}
-  .prompt .dollar{color:#d8d8d8;}
-  .cmd{color:#fff;}
-  .live .cmd{margin-left:0.6ch;}
-  .out{color:#b7b7b7; margin-bottom:0.9em; white-space:pre-wrap;}
-  .out a{color:#6ab0f3; text-decoration:none;}
-  .out a:hover{text-decoration:underline;}
-  .out b{color:#fff; font-weight:600;}
-  .cursor{
-    display:inline-block;
-    width:8px; height:1em;
-    background:#d8d8d8;
-    vertical-align:-0.15em;
-    margin-left:1px;
-    animation:blink 1s step-end infinite;
-  }
-  @keyframes blink{50%{opacity:0;}}
-  @media (prefers-reduced-motion: reduce){ .cursor{animation:none;} }
-
-  .body::-webkit-scrollbar{width:8px;}
-  .body::-webkit-scrollbar-thumb{background:#2a2a2a; border-radius:4px;}
-
-  /* neofetch */
-  .ff{display:flex; gap:24px; align-items:flex-start; margin-bottom:.9em; white-space:normal;}
-  .ff .logo{white-space:pre; font-size:min(48px, 5.3vh); line-height:1.02; flex:none;}
-  .ff .info{font-size:14px; line-height:1.55; min-width:0; max-width:100%;}
-  .ff .row{display:grid; grid-template-columns:12ch 1fr;}
-  .ff .head{color:#5fd97a;}
-  .ff .head .at{color:#777;}
-  .ff .rule{color:#333;}
-  .ff .k{color:#6ab0f3; font-weight:600;}
-  .ff .v{color:#d8d8d8;}
-  .ff .sw{display:inline-block; width:1.2ch; height:1em; vertical-align:-0.15em; margin-right:2px;}
-  @media (max-width:560px){
-    .ff{flex-direction:column; align-items:stretch; gap:16px;}
-    .ff .logo{font-size:min(27px, 6vh);}
-  }
-  @media (max-width:600px){
-    .body{font-size:13.5px;}
-  }
-</style>
+<link rel="preload" href="assets/fonts/unbounded-lat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/golos-lat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jbmono-lat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/font.css">
+<link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
 
-<div class="term" role="group" aria-label="terminal">
-  <div class="bar">
-    <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
-    <span class="title">greg@greqx: ~</span>
+<a class="skip" href="#main">К содержанию</a>
+
+<header class="hero" id="top">
+  <nav class="nav" aria-label="Основная навигация">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>greg@greqx</a>
+    <ul class="nav-links">
+      <li><a href="#stack">Языки</a></li>
+      <li><a href="#projects">Проекты</a></li>
+      <li><a href="#terminal">Терминал</a></li>
+    </ul>
+    <a class="nav-cta" href="#contact">Контакт</a>
+  </nav>
+
+  <div class="duo-wrap">
+    <p class="duo-note duo-note-left">greg.png, 460 × 460<br>низкополигональный рендер</p>
+    <div class="duo" id="duo" style="--seam:50%">
+      <div class="duo-layer duo-render">
+        <img src="assets/greg.png" width="460" height="460" alt="Низкополигональный портрет Greg: каштановые волосы, светлая кожа, спокойный взгляд." fetchpriority="high">
+      </div>
+      <div class="duo-layer duo-text" aria-hidden="true">
+<pre class="ascii">                                                                                       
+                                                                                       
+                               <span style="color:#393029">=</span><span style="color:#3a3028">==</span><span style="color:#3a2f27">=</span><span style="color:#3a2e26">=</span><span style="color:#3e3127">=</span><span style="color:#433429">=</span><span style="color:#47362b">=</span><span style="color:#4b392d">=</span><span style="color:#4e3c2f">=</span><span style="color:#523d2f">=</span><span style="color:#594334">=</span><span style="color:#5c4535">=</span><span style="color:#624938">=</span><span style="color:#694e3c">+</span><span style="color:#6e523f">+</span><span style="color:#725440">+</span><span style="color:#755641">+</span><span style="color:#765742">+</span><span style="color:#785843">+</span><span style="color:#6e523e">+</span><span style="color:#44352a">=</span>                                  
+                               <span style="color:#403228">=</span><span style="color:#775741">+</span><span style="color:#795842">+</span><span style="color:#785741">+</span><span style="color:#785742">+</span><span style="color:#775741">+</span><span style="color:#775641">+</span><span style="color:#785741">+</span><span style="color:#785742">+</span><span style="color:#785641">+</span><span style="color:#785741">+</span><span style="color:#785742">+</span><span style="color:#795742">+</span><span style="color:#785742">+</span><span style="color:#795742">+</span><span style="color:#785742">+</span><span style="color:#785641">+</span><span style="color:#765740">+</span><span style="color:#765741">+</span><span style="color:#785741">+</span><span style="color:#785742">+</span><span style="color:#765641">+</span><span style="color:#664c3a">+</span><span style="color:#3c3027">=</span>                                
+                                <span style="color:#554032">=</span><span style="color:#735440">+</span><span style="color:#745440">+</span><span style="color:#775741">++</span><span style="color:#775641">+</span><span style="color:#775741">+</span><span style="color:#785741">+</span><span style="color:#775741">+++</span><span style="color:#785742">+++</span><span style="color:#785741">+</span><span style="color:#785742">+</span><span style="color:#775741">+</span><span style="color:#765741">++</span><span style="color:#785742">+</span><span style="color:#785741">+</span><span style="color:#775641">+</span><span style="color:#775741">+</span><span style="color:#654d3a">+</span><span style="color:#342a22">=</span>                              
+                           <span style="color:#392d24">=</span><span style="color:#503d30">=</span><span style="color:#684d3b">+</span><span style="color:#745540">+</span><span style="color:#775641">+</span><span style="color:#785741">+</span><span style="color:#775740">+</span><span style="color:#765741">+</span><span style="color:#745540">++</span><span style="color:#765541">+</span><span style="color:#765640">+</span><span style="color:#775741">+</span><span style="color:#765740">+</span><span style="color:#775641">++</span><span style="color:#785742">++</span><span style="color:#765540">+</span><span style="color:#785742">+</span><span style="color:#785641">+</span><span style="color:#775741">++</span><span style="color:#775641">+</span><span style="color:#785641">+</span><span style="color:#785741">++</span><span style="color:#775741">+</span><span style="color:#765740">+</span><span style="color:#765641">+</span><span style="color:#614939">=</span>                             
+                       <span style="color:#392e24">=</span><span style="color:#533f31">=</span><span style="color:#6d513d">+</span><span style="color:#765640">+</span><span style="color:#75543f">+</span><span style="color:#765541">+</span><span style="color:#765641">+</span><span style="color:#775641">+</span><span style="color:#775741">+</span><span style="color:#765741">+</span><span style="color:#765740">+</span><span style="color:#775641">+</span><span style="color:#765640">++</span><span style="color:#765641">+</span><span style="color:#775741">+</span><span style="color:#765741">+</span><span style="color:#765740">+</span><span style="color:#775641">+</span><span style="color:#735440">+</span><span style="color:#715440">+</span><span style="color:#725440">+</span><span style="color:#765641">+</span><span style="color:#735340">+</span><span style="color:#715440">+</span><span style="color:#72533f">+</span><span style="color:#765640">+</span><span style="color:#785641">+</span><span style="color:#775741">+</span><span style="color:#785742">+</span><span style="color:#785741">+</span><span style="color:#785642">++</span><span style="color:#795742">+</span><span style="color:#775742">+</span><span style="color:#694f3d">+</span><span style="color:#755641">+</span><span style="color:#735642">+</span><span style="color:#6f523f">+</span><span style="color:#6e503c">+</span><span style="color:#684d3b">+</span><span style="color:#5d4535">=</span>                      
+                   <span style="color:#44352a">=</span><span style="color:#594233">=</span><span style="color:#6c4f3c">+</span><span style="color:#765641">+</span><span style="color:#775741">+++</span><span style="color:#765741">+</span><span style="color:#765742">+</span><span style="color:#775641">++</span><span style="color:#765741">+</span><span style="color:#775741">+</span><span style="color:#785741">++</span><span style="color:#785742">+</span><span style="color:#785741">+++</span><span style="color:#765641">+</span><span style="color:#72543f">+</span><span style="color:#73543f">+</span><span style="color:#745541">+</span><span style="color:#785742">+</span><span style="color:#795742">+</span><span style="color:#785742">+++++</span><span style="color:#755540">+</span><span style="color:#755541">+</span><span style="color:#745540">+</span><span style="color:#755641">+</span><span style="color:#795742">++</span><span style="color:#785742">+</span><span style="color:#785741">+</span><span style="color:#755540">+</span><span style="color:#74543e">+</span><span style="color:#795741">++</span><span style="color:#785742">+</span><span style="color:#795741">+</span><span style="color:#795742">+</span><span style="color:#785742">+</span><span style="color:#71533f">+</span><span style="color:#362a23">=</span>                    
+                 <span style="color:#584232">=</span><span style="color:#7a5841">+</span><span style="color:#7a5741">+</span><span style="color:#785741">+</span><span style="color:#775741">++++</span><span style="color:#765741">+</span><span style="color:#775741">+</span><span style="color:#785741">+</span><span style="color:#775641">++</span><span style="color:#765741">++</span><span style="color:#775741">+++</span><span style="color:#745540">+</span><span style="color:#73543f">+++</span><span style="color:#785742">+</span><span style="color:#7a5843">+</span><span style="color:#795843">+</span><span style="color:#785742">+</span><span style="color:#775742">+</span><span style="color:#795843">+</span><span style="color:#795742">+</span><span style="color:#795842">+</span><span style="color:#7a5843">+</span><span style="color:#795842">++</span><span style="color:#795843">++</span><span style="color:#795842">+</span><span style="color:#795742">+</span><span style="color:#785742">++</span><span style="color:#785741">+</span><span style="color:#71523e">+</span><span style="color:#7a5740">+</span><span style="color:#785742">+</span><span style="color:#795742">+</span><span style="color:#785742">++</span><span style="color:#795842">++</span><span style="color:#785641">+</span><span style="color:#765641">+</span><span style="color:#48382c">=</span>                   
+                <span style="color:#554032">=</span><span style="color:#785740">+</span><span style="color:#795742">++</span><span style="color:#785742">+</span><span style="color:#775741">+</span><span style="color:#775641">+</span><span style="color:#765640">+</span><span style="color:#775640">+</span><span style="color:#765741">+</span><span style="color:#775741">+</span><span style="color:#775641">++</span><span style="color:#775741">+</span><span style="color:#765741">+</span><span style="color:#775741">+</span><span style="color:#755540">+</span><span style="color:#745540">+</span><span style="color:#735540">+</span><span style="color:#755540">+</span><span style="color:#785741">+</span><span style="color:#785742">+</span><span style="color:#775741">+</span><span style="color:#775742">+</span><span style="color:#795843">+</span><span style="color:#795842">+</span><span style="color:#795742">+</span><span style="color:#785742">+</span><span style="color:#795742">+</span><span style="color:#785742">++</span><span style="color:#795843">+</span><span style="color:#795842">+</span><span style="color:#795742">+</span><span style="color:#795842">+</span><span style="color:#795843">+</span><span style="color:#7a5843">++</span><span style="color:#795742">+</span><span style="color:#785741">+</span><span style="color:#765641">+</span><span style="color:#74533f">+</span><span style="color:#785640">+</span><span style="color:#795742">+++++</span><span style="color:#785741">+</span><span style="color:#775641">+</span><span style="color:#785742">+</span><span style="color:#785741">+</span><span style="color:#5e4735">=</span>                  
+               <span style="color:#5d4536">=</span><span style="color:#785640">+</span><span style="color:#785642">+</span><span style="color:#795742">+</span><span style="color:#785742">+</span><span style="color:#785641">+</span><span style="color:#785640">+</span><span style="color:#775641">+</span><span style="color:#785641">+</span><span style="color:#785741">+</span><span style="color:#775741">+</span><span style="color:#785741">+</span><span style="color:#785641">+</span><span style="color:#775641">+</span><span style="color:#775741">+</span><span style="color:#765641">+</span><span style="color:#745541">+</span><span style="color:#785741">++</span><span style="color:#775741">+</span><span style="color:#775641">++</span><span style="color:#775741">++</span><span style="color:#785742">++++</span><span style="color:#785641">+</span><span style="color:#785742">++</span><span style="color:#785743">+</span><span style="color:#785742">+</span><span style="color:#795741">+</span><span style="color:#6a4e3b">+</span><span style="color:#70523d">+</span><span style="color:#795842">+</span><span style="color:#795843">++</span><span style="color:#785742">++</span><span style="color:#735440">+</span><span style="color:#795740">+</span><span style="color:#795741">+</span><span style="color:#795742">++</span><span style="color:#785742">+</span><span style="color:#785641">++</span><span style="color:#765540">+</span><span style="color:#775641">+</span><span style="color:#785641">+</span><span style="color:#765540">+</span><span style="color:#765440">+</span><span style="color:#6a4d3a">+</span>                 
+              <span style="color:#584233">=</span><span style="color:#785640">+</span><span style="color:#795742">+</span><span style="color:#785742">+</span><span style="color:#775641">+</span><span style="color:#765640">+</span><span style="color:#76553f">+</span><span style="color:#78563f">+</span><span style="color:#785742">++</span><span style="color:#795742">+</span><span style="color:#785742">+</span><span style="color:#785641">+</span><span style="color:#785741">+</span><span style="color:#765741">+</span><span style="color:#775741">+</span><span style="color:#785741">+</span><span style="color:#785742">+</span><span style="color:#785741">+</span><span style="color:#775741">++</span><span style="color:#785741">+</span><span style="color:#785641">+</span><span style="color:#785742">+</span><span style="color:#785741">+++</span><span style="color:#795742">++</span><span style="color:#785742">+</span><span style="color:#795742">+</span><span style="color:#775742">++</span><span style="color:#785741">+</span><span style="color:#6c4f3c">+</span><span style="color:#5f4836">=</span><span style="color:#614938">=</span><span style="color:#6c4f3c">+</span><span style="color:#7a5740">+</span><span style="color:#785742">+</span><span style="color:#785741">+</span><span style="color:#775641">+</span><span style="color:#75543e">+</span><span style="color:#795740">+</span><span style="color:#795742">+</span><span style="color:#785742">+</span><span style="color:#795842">+</span><span style="color:#785742">+</span><span style="color:#755540">++</span><span style="color:#775741">+</span><span style="color:#785741">+</span><span style="color:#775641">++</span><span style="color:#775540">+</span><span style="color:#785740">+</span><span style="color:#71533f">+</span><span style="color:#3c3027">=</span>               
+             <span style="color:#554031">=</span><span style="color:#7b5940">+</span><span style="color:#775740">+</span><span style="color:#765640">+</span><span style="color:#745540">+</span><span style="color:#74553f">+</span><span style="color:#785742">+</span><span style="color:#785841">+</span><span style="color:#785741">+</span><span style="color:#785742">+++</span><span style="color:#775741">+</span><span style="color:#785742">++++</span><span style="color:#795742">+</span><span style="color:#775741">++++++</span><span style="color:#785741">++</span><span style="color:#785742">+</span><span style="color:#775741">+</span><span style="color:#785741">+</span><span style="color:#775741">+</span><span style="color:#775742">+</span><span style="color:#795843">+</span><span style="color:#785742">+</span><span style="color:#785740">+</span><span style="color:#6c503c">+</span><span style="color:#5e4635">=</span><span style="color:#604736">=</span><span style="color:#614837">==</span><span style="color:#6c4f3a">+</span><span style="color:#785740">+</span><span style="color:#785741">+</span><span style="color:#73543f">+</span><span style="color:#7a5741">+</span><span style="color:#795741">+</span><span style="color:#795742">+</span><span style="color:#765641">+</span><span style="color:#735440">+</span><span style="color:#74563f">+</span><span style="color:#795841">+</span><span style="color:#795742">+</span><span style="color:#785742">+++</span><span style="color:#795741">+</span><span style="color:#79583f">+</span><span style="color:#71543f">+</span><span style="color:#564132">=</span><span style="color:#71523d">+</span><span style="color:#554033">=</span>              
+            <span style="color:#47382b">=</span><span style="color:#76553e">+</span><span style="color:#7a5740">+</span><span style="color:#77553f">+</span><span style="color:#75543f">+</span><span style="color:#775641">+</span><span style="color:#795742">++</span><span style="color:#785741">+</span><span style="color:#775741">+</span><span style="color:#775742">+</span><span style="color:#785742">+</span><span style="color:#785741">+</span><span style="color:#775741">+</span><span style="color:#785742">++</span><span style="color:#775741">++</span><span style="color:#785741">+</span><span style="color:#785742">++</span><span style="color:#775742">+</span><span style="color:#785741">+</span><span style="color:#775741">++</span><span style="color:#785641">+</span><span style="color:#785742">++</span><span style="color:#775741">+</span><span style="color:#755640">+</span><span style="color:#795841">+</span><span style="color:#785842">+</span><span style="color:#795843">+</span><span style="color:#7a5842">+</span><span style="color:#8a684f">+</span><span style="color:#987b60">*</span><span style="color:#88694e">+</span><span style="color:#6d503a">+</span><span style="color:#614633">=</span><span style="color:#624836">=</span><span style="color:#634a38">=</span><span style="color:#6f523e">+</span><span style="color:#775741">+</span><span style="color:#745540">+</span><span style="color:#775742">+</span><span style="color:#70523f">+</span><span style="color:#6e523f">+</span><span style="color:#765742">+</span><span style="color:#7a5943">+</span><span style="color:#795842">+</span><span style="color:#795742">+</span><span style="color:#795741">++</span><span style="color:#795742">+</span><span style="color:#785742">++</span><span style="color:#785741">+</span><span style="color:#795742">+</span><span style="color:#574235">=</span> <span style="color:#31261f">=</span><span style="color:#3c3027">=</span>             
+            <span style="color:#3f3227">=</span><span style="color:#3e3026">=</span><span style="color:#72533f">+</span><span style="color:#785640">+</span><span style="color:#795741">+</span><span style="color:#785742">++</span><span style="color:#785741">+</span><span style="color:#775741">+</span><span style="color:#775641">+</span><span style="color:#775741">++</span><span style="color:#785741">++</span><span style="color:#785742">+</span><span style="color:#785641">+</span><span style="color:#775540">+</span><span style="color:#785641">++</span><span style="color:#795742">+</span><span style="color:#785742">+</span><span style="color:#775741">+</span><span style="color:#785642">+</span><span style="color:#785741">+</span><span style="color:#795742">+++</span><span style="color:#765641">+</span><span style="color:#684e3c">+</span><span style="color:#765641">+</span><span style="color:#795841">+</span><span style="color:#795843">+</span><span style="color:#7b5942">+</span><span style="color:#89644a">+</span><span style="color:#dfbd95">#</span><span style="color:#efcb9f">%</span><span style="color:#f3cea2">%</span><span style="color:#f8d3a7">%</span><span style="color:#f1cea4">%</span><span style="color:#e0bd95">#</span><span style="color:#d2ae88">#</span><span style="color:#b39271">*</span><span style="color:#a48263">*</span><span style="color:#a68567">*</span><span style="color:#b19070">*</span><span style="color:#c29f7c">*</span><span style="color:#c4a27d">*</span><span style="color:#a98867">*</span><span style="color:#81624a">+</span><span style="color:#664a37">=</span><span style="color:#674b38">+</span><span style="color:#664b38">+</span><span style="color:#71523d">+</span><span style="color:#7a5740">+</span><span style="color:#785742">+</span><span style="color:#785641">++</span><span style="color:#785742">++</span><span style="color:#4c3a2e">=</span>               
+             <span style="color:#523d2e">=</span><span style="color:#795741">+</span><span style="color:#775741">+</span><span style="color:#775641">+</span><span style="color:#785742">++</span><span style="color:#785741">+</span><span style="color:#775741">+</span><span style="color:#765741">+</span><span style="color:#775741">++++</span><span style="color:#785741">++</span><span style="color:#745540">+</span><span style="color:#73543f">+</span><span style="color:#795843">+</span><span style="color:#7a5843">+</span><span style="color:#795843">+</span><span style="color:#795742">+</span><span style="color:#795843">++</span><span style="color:#7a5843">++</span><span style="color:#755641">+</span><span style="color:#644b3a">+</span><span style="color:#684d3b">+</span><span style="color:#7b5943">+</span><span style="color:#7b5942">+</span><span style="color:#7b5943">+</span><span style="color:#7d5a42">+</span><span style="color:#c6a27d">*</span><span style="color:#efca9c">#</span><span style="color:#f1cb9c">%</span><span style="color:#f2cd9d">%</span><span style="color:#fad4a5">%</span><span style="color:#fad4a4">%</span><span style="color:#fbd5a5">%</span><span style="color:#fbd6a7">%</span><span style="color:#fad5a6">%</span><span style="color:#fad5a7">%</span><span style="color:#fad4a7">%</span><span style="color:#f9d4a6">%</span><span style="color:#fad4a6">%</span><span style="color:#f0cb9c">%</span><span style="color:#efcc9d">%</span><span style="color:#eecc9e">%</span><span style="color:#e1bf93">#</span><span style="color:#bc9a76">*</span><span style="color:#8f7156">*</span><span style="color:#684d38">+</span><span style="color:#78563f">+</span><span style="color:#785741">+</span><span style="color:#785742">+++</span><span style="color:#795842">+</span><span style="color:#795843">+</span><span style="color:#43352a">=</span>              
+             <span style="color:#73543e">+</span><span style="color:#785741">++</span><span style="color:#785842">+</span><span style="color:#795742">+</span><span style="color:#785741">+</span><span style="color:#765741">+</span><span style="color:#775741">+</span><span style="color:#765741">++</span><span style="color:#785742">++</span><span style="color:#795742">+</span><span style="color:#785742">+</span><span style="color:#6d513e">+</span><span style="color:#6f533e">+</span><span style="color:#795942">+</span><span style="color:#795843">+</span><span style="color:#7a5943">+</span><span style="color:#7a5843">+++</span><span style="color:#795843">++</span><span style="color:#745540">+</span><span style="color:#644b39">=</span><span style="color:#644b38">=</span><span style="color:#7b5d47">+</span><span style="color:#7b5943">+</span><span style="color:#7b5944">+</span><span style="color:#7c5a43">+</span><span style="color:#967153">*</span><span style="color:#ecc89b">#</span><span style="color:#f0cb9c">#</span><span style="color:#f1cc9d">%</span><span style="color:#f2cc9d">%</span><span style="color:#f9d4a3">%</span><span style="color:#fcd6a6">%</span><span style="color:#fcd6a7">%</span><span style="color:#fbd6a7">%</span><span style="color:#fbd6a8">%</span><span style="color:#fbd5a7">%</span><span style="color:#fbd5a6">%</span><span style="color:#fbd5a7">%</span><span style="color:#fbd5a6">%</span><span style="color:#f3ce9f">%</span><span style="color:#f2cd9e">%%</span><span style="color:#f1cd9e">%</span><span style="color:#f0cc9e">%</span><span style="color:#efcc9e">%</span><span style="color:#af8d6b">*</span><span style="color:#654a36">=</span><span style="color:#76563f">+</span><span style="color:#7a5841">+</span><span style="color:#795843">++</span><span style="color:#795842">+</span><span style="color:#795843">+</span><span style="color:#745541">+</span>              
+            <span style="color:#5d4633">=</span><span style="color:#795841">+</span><span style="color:#795842">+</span><span style="color:#785742">++</span><span style="color:#775742">+</span><span style="color:#775741">+++</span><span style="color:#765741">+</span><span style="color:#775742">+</span><span style="color:#795742">++</span><span style="color:#71533f">+</span><span style="color:#664c3b">+</span><span style="color:#6e523e">+</span><span style="color:#7c5943">+</span><span style="color:#7a5943">+</span><span style="color:#795943">++</span><span style="color:#7a5943">+</span><span style="color:#7a5843">+</span><span style="color:#795843">+</span><span style="color:#795742">+</span><span style="color:#745541">+</span><span style="color:#644a39">=</span><span style="color:#785b44">+</span><span style="color:#cfaf8a">#</span><span style="color:#bd9a76">*</span><span style="color:#7b5943">+</span><span style="color:#7c5a43">+</span><span style="color:#7f5c43">+</span><span style="color:#d9b389">#</span><span style="color:#efcb9d">#</span><span style="color:#f0cc9d">%</span><span style="color:#f2cd9e">%</span><span style="color:#f2cc9e">%</span><span style="color:#f5cfa1">%</span><span style="color:#fcd6a7">%%</span><span style="color:#fcd6a8">%</span><span style="color:#fbd6a9">%</span><span style="color:#fcd6a8">%</span><span style="color:#fcd6a7">%%</span><span style="color:#fbd5a6">%</span><span style="color:#f7d1a2">%</span><span style="color:#f2cd9e">%%%</span><span style="color:#f1cc9e">%</span><span style="color:#f1cc9d">%</span><span style="color:#eac79b">#</span><span style="color:#775841">+</span><span style="color:#694d38">+</span><span style="color:#7a5840">+</span><span style="color:#795842">+</span><span style="color:#795843">++</span><span style="color:#795742">+</span><span style="color:#795842">+</span><span style="color:#6e513d">+</span>             
+           <span style="color:#3c2f25">=</span><span style="color:#795842">+</span><span style="color:#785742">+</span><span style="color:#785642">+</span><span style="color:#775641">+</span><span style="color:#765640">+</span><span style="color:#775741">+</span><span style="color:#785741">+</span><span style="color:#785742">++</span><span style="color:#785741">+</span><span style="color:#775742">+</span><span style="color:#725440">+</span><span style="color:#6a4e3c">+</span><span style="color:#644b39">=</span><span style="color:#6b503c">+</span><span style="color:#7b5942">+</span><span style="color:#7a5944">+</span><span style="color:#7b5944">+</span><span style="color:#7a5944">+</span><span style="color:#795943">+</span><span style="color:#795843">+++</span><span style="color:#725440">+</span><span style="color:#644b39">=</span><span style="color:#a08164">*</span><span style="color:#eac79d">#</span><span style="color:#f1cda1">%</span><span style="color:#ddb990">#</span><span style="color:#7f5b42">+</span><span style="color:#7f5b44">+</span><span style="color:#a07d5f">*</span><span style="color:#f0cb9f">%</span><span style="color:#f0cb9d">%</span><span style="color:#f1cc9d">%</span><span style="color:#f2cd9e">%</span><span style="color:#f3cc9f">%%</span><span style="color:#fad4a5">%</span><span style="color:#fcd6a7">%</span><span style="color:#fdd7a8">%</span><span style="color:#fcd6a8">%%</span><span style="color:#fcd6a7">%%</span><span style="color:#fbd6a7">%</span><span style="color:#fad4a5">%</span><span style="color:#f1cd9e">%</span><span style="color:#f1cc9d">%</span><span style="color:#f2cc9d">%%%</span><span style="color:#f1cc9e">%</span><span style="color:#cba781">*</span><span style="color:#644834">=</span><span style="color:#684d3a">+</span><span style="color:#785740">+</span><span style="color:#795742">+</span><span style="color:#795843">+++</span><span style="color:#71533f">+</span>             
+           <span style="color:#6d503c">+</span><span style="color:#785742">+</span><span style="color:#785641">+</span><span style="color:#785741">+</span><span style="color:#775741">+</span><span style="color:#765740">+</span><span style="color:#775741">+</span><span style="color:#785741">+</span><span style="color:#745540">+</span><span style="color:#6d503c">+</span><span style="color:#664b39">+</span><span style="color:#634a39">==</span><span style="color:#644a39">=</span><span style="color:#6b4f3c">+</span><span style="color:#7d5942">+</span><span style="color:#7c5942">+</span><span style="color:#7a5944">++</span><span style="color:#7a5943">+</span><span style="color:#795943">+</span><span style="color:#7a5843">+</span><span style="color:#7b5942">+</span><span style="color:#755641">+</span><span style="color:#7c5f46">+</span><span style="color:#d1b08a">#</span><span style="color:#f2cea1">%</span><span style="color:#f2cd9f">%%</span><span style="color:#efcca0">%</span><span style="color:#8d694e">+</span><span style="color:#835e45">+</span><span style="color:#cda881">*</span><span style="color:#f0cb9f">%</span><span style="color:#f1cc9f">%</span><span style="color:#f2cd9f">%</span><span style="color:#f2cc9e">%</span><span style="color:#f2cc9f">%%</span><span style="color:#f6d1a2">%</span><span style="color:#fbd6a6">%</span><span style="color:#fcd6a7">%%%%%</span><span style="color:#fbd5a7">%</span><span style="color:#fbd5a6">%</span><span style="color:#f3cd9f">%</span><span style="color:#f1cc9d">%</span><span style="color:#f2cc9d">%</span><span style="color:#f2cd9e">%</span><span style="color:#f1cd9e">%</span><span style="color:#f1cc9d">%</span><span style="color:#f0cc9f">%</span><span style="color:#8d6d52">*</span><span style="color:#614735">=</span><span style="color:#694d3a">+</span><span style="color:#785740">+</span><span style="color:#795742">+</span><span style="color:#795843">+</span><span style="color:#795842">+</span><span style="color:#554031">=</span>             
+          <span style="color:#47372a">=</span><span style="color:#755640">+</span><span style="color:#735440">+</span><span style="color:#75553f">+</span><span style="color:#785840">+</span><span style="color:#765640">+</span><span style="color:#6f523d">+</span><span style="color:#6a4d3b">+</span><span style="color:#644a39">=</span><span style="color:#634938">===</span><span style="color:#634a39">==</span><span style="color:#694e3b">+</span><span style="color:#7b5941">+</span><span style="color:#7c5942">+</span><span style="color:#7a5943">++</span><span style="color:#7b5943">+</span><span style="color:#7c5942">+</span><span style="color:#7b5943">+</span><span style="color:#7c5942">+</span><span style="color:#7b5b43">+</span><span style="color:#8f7356">*</span><span style="color:#e2c095">#</span><span style="color:#f2cda0">%</span><span style="color:#f3cd9f">%%</span><span style="color:#f2cd9f">%</span><span style="color:#f2cda0">%</span><span style="color:#a58262">*</span><span style="color:#8d6849">+</span><span style="color:#ebc89b">#</span><span style="color:#f0cc9f">%</span><span style="color:#f1cda0">%</span><span style="color:#f2cda1">%</span><span style="color:#f2cda0">%%</span><span style="color:#f2cca0">%</span><span style="color:#f2cda0">%</span><span style="color:#f9d4a7">%</span><span style="color:#fad5a7">%</span><span style="color:#fbd5a7">%</span><span style="color:#fbd5a8">%</span><span style="color:#fbd6a8">%</span><span style="color:#fcd6a8">%</span><span style="color:#fcd5a8">%</span><span style="color:#fbd5a8">%</span><span style="color:#f4cfa2">%</span><span style="color:#f0cc9d">%%</span><span style="color:#f1cc9d">%%</span><span style="color:#f1cb9d">%</span><span style="color:#f0cb9d">#</span><span style="color:#d1ad87">#</span><span style="color:#674833">=</span><span style="color:#604935">=</span><span style="color:#6c513b">+</span><span style="color:#7a5841">+</span><span style="color:#7b5841">+</span><span style="color:#775740">+</span><span style="color:#362a22">=</span>             
+          <span style="color:#694e3b">+</span><span style="color:#4b392c">=</span><span style="color:#644a37">=</span><span style="color:#684d3a">+</span><span style="color:#644a38">=</span><span style="color:#614837">=</span><span style="color:#624837">=</span><span style="color:#634838">=</span><span style="color:#634938">==</span><span style="color:#634a37">=</span><span style="color:#634a38">=</span><span style="color:#644b39">=</span><span style="color:#70523e">+</span><span style="color:#7b5941">+</span><span style="color:#7c5942">+</span><span style="color:#7c5a42">+</span><span style="color:#7b5942">+</span><span style="color:#775640">+</span><span style="color:#70533e">+</span><span style="color:#6d503c">+</span><span style="color:#6a4f3a">+</span><span style="color:#8d7054">*</span><span style="color:#af916e">*</span><span style="color:#b29471">*</span><span style="color:#ccaa82">*</span><span style="color:#e7c295">#</span><span style="color:#e8c396">#</span><span style="color:#e7c296">#</span><span style="color:#e7c295">#</span><span style="color:#e6c194">#</span><span style="color:#c8a37d">*</span><span style="color:#ad8561">*</span><span style="color:#e1bd90">#</span><span style="color:#e2bd91">##</span><span style="color:#e1bd91">#</span><span style="color:#e1bc90">#</span><span style="color:#e0bb8f">#</span><span style="color:#e0ba8e">#</span><span style="color:#dfba8e">#</span><span style="color:#e4bf93">#</span><span style="color:#e6c094">#</span><span style="color:#e6c093">#</span><span style="color:#e6c194">#</span><span style="color:#e7c195">#</span><span style="color:#e7c095">#</span><span style="color:#e6c094">#</span><span style="color:#e7c194">#</span><span style="color:#e3be91">#</span><span style="color:#e3be92">#</span><span style="color:#e4bf93">#</span><span style="color:#e5c093">#</span><span style="color:#e6c194">#</span><span style="color:#e8c396">#</span><span style="color:#e9c497">#</span><span style="color:#ebc79b">#</span><span style="color:#967455">*</span><span style="color:#634834">=</span><span style="color:#604837">=</span><span style="color:#6d4f3c">+</span><span style="color:#7c5840">+</span><span style="color:#71533d">+</span>              
+            <span style="color:#5e4532">=</span><span style="color:#624737">=</span><span style="color:#624736">=</span><span style="color:#634836">==</span><span style="color:#634838">=</span><span style="color:#634938">=</span><span style="color:#634937">=</span><span style="color:#634a37">=</span><span style="color:#6b4e3a">+</span><span style="color:#77563f">+</span><span style="color:#775540">+</span><span style="color:#71533e">+</span><span style="color:#6c503d">+</span><span style="color:#674d3a">+</span><span style="color:#634a38">=</span><span style="color:#644a39">=</span><span style="color:#634a37">=</span><span style="color:#664c38">+</span><span style="color:#95795c">*</span><span style="color:#b0926f">*</span><span style="color:#b19370">*</span><span style="color:#b79774">*</span><span style="color:#dcb68b">#</span><span style="color:#e0ba8d">#</span><span style="color:#e0ba8c">#</span><span style="color:#e0bb8f">##</span><span style="color:#e0ba8f">#</span><span style="color:#ddb88d">#</span><span style="color:#d0aa80">*</span><span style="color:#deb98d">#</span><span style="color:#dfb98d">#</span><span style="color:#dfba8e">##</span><span style="color:#e0bb8e">#</span><span style="color:#e0ba8e">##</span><span style="color:#dfba8e">#</span><span style="color:#e2bd91">#</span><span style="color:#e5bf93">#</span><span style="color:#e6bf94">#</span><span style="color:#e6bf93">#</span><span style="color:#e5be93">#</span><span style="color:#e5be92">#</span><span style="color:#e4be92">#</span><span style="color:#e2bb8f">#</span><span style="color:#e0bb8f">#</span><span style="color:#e0ba8e">#</span><span style="color:#e0bb8f">##</span><span style="color:#e0ba8e">#</span><span style="color:#dfba8e">#</span><span style="color:#e0ba8e">#</span><span style="color:#ddb98d">#</span><span style="color:#ac8a67">*</span><span style="color:#654833">=</span><span style="color:#634736">=</span><span style="color:#362a20">=</span><span style="color:#644a39">=</span><span style="color:#533e30">=</span>              
+            <span style="color:#5b4232">=</span><span style="color:#624736">=</span><span style="color:#634838">=</span><span style="color:#644938">=</span><span style="color:#634a39">=</span><span style="color:#644b37">=</span><span style="color:#644b38">=</span><span style="color:#644a38">=</span><span style="color:#644a37">=</span><span style="color:#644b38">=</span><span style="color:#644a38">=</span><span style="color:#654b38">=</span><span style="color:#654b39">=</span><span style="color:#654a38">=</span><span style="color:#654a37">=</span><span style="color:#644a37">=</span><span style="color:#654a37">=</span><span style="color:#725741">+</span><span style="color:#a38566">*</span><span style="color:#b19370">*</span><span style="color:#b29370">**</span><span style="color:#d0ad84">#</span><span style="color:#e0ba8e">#</span><span style="color:#e1bb8f">#</span><span style="color:#e0ba8e">##</span><span style="color:#dfba8e">#</span><span style="color:#dfb98e">#</span><span style="color:#deb98d">#</span><span style="color:#deb88c">#</span><span style="color:#ddb88c">###</span><span style="color:#deb88c">#</span><span style="color:#dfb98d">#</span><span style="color:#e0ba8d">#</span><span style="color:#e0bb8e">#</span><span style="color:#e0bb8f">#</span><span style="color:#e2bd90">#</span><span style="color:#e5bf93">##</span><span style="color:#e5be93">#</span><span style="color:#e5be92">#</span><span style="color:#e4be91">#</span><span style="color:#e1bc8f">#</span><span style="color:#deb98d">##</span><span style="color:#dfb98d">##</span><span style="color:#dfba8e">#</span><span style="color:#e0ba8e">##</span><span style="color:#e0b98e">#</span><span style="color:#dfb88d">#</span><span style="color:#a3805e">*</span><span style="color:#624734">=</span><span style="color:#493629">=</span> <span style="color:#3e3127">=</span><span style="color:#352a22">=</span>              
+            <span style="color:#5c4332">=</span><span style="color:#614736">=</span><span style="color:#634a38">==</span><span style="color:#634b38">=</span><span style="color:#634a37">=</span><span style="color:#644938">=</span><span style="color:#614836">=</span><span style="color:#604735">==</span><span style="color:#634a37">=</span><span style="color:#654b38">=</span><span style="color:#654a37">=</span><span style="color:#654b38">=+</span><span style="color:#654b39">+</span><span style="color:#7b6047">+</span><span style="color:#ac8f6d">*</span><span style="color:#b39371">*</span><span style="color:#b39471">*</span><span style="color:#b39571">*</span><span style="color:#c2a17a">*</span><span style="color:#dfba8d">#</span><span style="color:#e0bb8e">#</span><span style="color:#e0bb8f">#</span><span style="color:#e0bb8e">#</span><span style="color:#dfba8f">#</span><span style="color:#e0be96">#</span><span style="color:#eacda9">%</span><span style="color:#edd1af">%</span><span style="color:#ecd0ad">%</span><span style="color:#ebcfad">%</span><span style="color:#ebcfae">%</span><span style="color:#e5c5a0">#</span><span style="color:#dcb78c">#</span><span style="color:#deb98c">#</span><span style="color:#deb98d">#</span><span style="color:#dfb98d">#</span><span style="color:#dfbb8e">#</span><span style="color:#e0bc8f">#</span><span style="color:#e4bf93">#</span><span style="color:#e5bf93">#</span><span style="color:#e5be92">#</span><span style="color:#e4be91">#</span><span style="color:#e1bb8e">#</span><span style="color:#ddb88c">#</span><span style="color:#ddb88b">#</span><span style="color:#dbb68b">#</span><span style="color:#dbb88e">#</span><span style="color:#ddbb92">#</span><span style="color:#ddbb91">#</span><span style="color:#debb91">#</span><span style="color:#ddba8f">#</span><span style="color:#dfb88d">#</span><span style="color:#dfbb90">#</span><span style="color:#a17e5e">*</span><span style="color:#5d4331">=</span>                  
+            <span style="color:#5f4534">=</span><span style="color:#604635">=</span><span style="color:#664e3b">+</span><span style="color:#896d53">*</span><span style="color:#907157">*</span><span style="color:#93775d">*</span><span style="color:#7d6149">+</span><span style="color:#624936">=</span><span style="color:#5c4232">=</span><span style="color:#5d4332">=</span><span style="color:#614735">=</span><span style="color:#654a37">=</span><span style="color:#664b38">+</span><span style="color:#664b39">+</span><span style="color:#664c39">+</span><span style="color:#80644c">+</span><span style="color:#b19270">*</span><span style="color:#b29370">*</span><span style="color:#b29470">*</span><span style="color:#b39471">*</span><span style="color:#b79874">*</span><span style="color:#dcb78c">#</span><span style="color:#e0bb8f">#</span><span style="color:#e0bc8f">#</span><span style="color:#e1bc8f">#</span><span style="color:#e1bc91">#</span><span style="color:#fff8e6">@</span><span style="color:#ffffff">@@</span><span style="color:#b3b1af">#</span><span style="color:#797775">*</span><span style="color:#c7c5c3">#</span><span style="color:#ffffff">@@@</span><span style="color:#f0d4b0">%</span><span style="color:#deb98e">#</span><span style="color:#deb98d">#</span><span style="color:#deba8f">#</span><span style="color:#d6b287">#</span><span style="color:#f0cb9e">%</span><span style="color:#f3cea0">%</span><span style="color:#f3cd9f">%</span><span style="color:#ebc699">#</span><span style="color:#e0bb8e">#</span><span style="color:#e0bb90">#</span><span style="color:#fffae6">@</span><span style="color:#fffffe">@</span><span style="color:#9d9892">*</span><span style="color:#9f9c98">*</span><span style="color:#ffffff">@@@</span><span style="color:#fbe5c9">%</span><span style="color:#dfbb90">#</span><span style="color:#997556">*</span><span style="color:#3b2d22">=</span>                  
+            <span style="color:#5a4232">=</span><span style="color:#614735">=</span><span style="color:#8b6b52">*</span><span style="color:#c4a27a">*</span><span style="color:#bc9b76">*</span><span style="color:#b59672">*</span><span style="color:#bd9d77">*</span><span style="color:#bc9c77">*</span><span style="color:#a28365">*</span><span style="color:#6f533e">+</span><span style="color:#5f4633">=</span><span style="color:#624936">=</span><span style="color:#664b38">++</span><span style="color:#664c39">+</span><span style="color:#987c5e">*</span><span style="color:#a98c69">*</span><span style="color:#a98c6a">*</span><span style="color:#aa8d6b">*</span><span style="color:#ab8e6c">*</span><span style="color:#bb9c77">*</span><span style="color:#f1cda0">%</span><span style="color:#f1cc9f">%</span><span style="color:#f2cca0">%</span><span style="color:#f2cda1">%</span><span style="color:#fcdebb">%</span><span style="color:#ffffff">@@@</span><span style="color:#5c5a59">+</span><span style="color:#131211">=</span><span style="color:#72706f">*</span><span style="color:#ffffff">@@@</span><span style="color:#f8d9b2">%</span><span style="color:#ebc69a">#</span><span style="color:#dfb98e">#</span><span style="color:#deb98e">#</span><span style="color:#be9d77">*</span><span style="color:#e5c195">#</span><span style="color:#f9d3a5">%</span><span style="color:#f9d3a4">%</span><span style="color:#f8d2a3">%</span><span style="color:#ecc69a">#</span><span style="color:#eec99e">#</span><span style="color:#ffffff">@</span><span style="color:#cbc9c6">#</span><span style="color:#11100f">=</span><span style="color:#100f0e">-</span><span style="color:#c4c1bf">#</span><span style="color:#ffffff">@@</span><span style="color:#fff7de">@</span><span style="color:#eccaa0">#</span><span style="color:#b29170">*</span><span style="color:#977d63">*</span>                  
+            <span style="color:#433327">=</span><span style="color:#604634">=</span><span style="color:#957759">*</span><span style="color:#c6a57d">*</span><span style="color:#b59571">*</span><span style="color:#a78a67">**</span><span style="color:#ad8f6b">*</span><span style="color:#b39471">*</span><span style="color:#ab8d6c">*</span><span style="color:#7b6048">+</span><span style="color:#614835">=</span><span style="color:#644a36">=</span><span style="color:#664b39">+</span><span style="color:#6b4f3a">+</span><span style="color:#a78a69">*</span><span style="color:#aa8d6a">**</span><span style="color:#ab8e6b">*</span><span style="color:#ac8f6c">*</span><span style="color:#b79874">*</span><span style="color:#f3cda1">%</span><span style="color:#f2cca0">%</span><span style="color:#f3cda1">%</span><span style="color:#f3cea1">%</span><span style="color:#f2cea1">%</span><span style="color:#ffeacb">%</span><span style="color:#fffff8">@</span><span style="color:#fffffb">@</span><span style="color:#ffffff">@@@@</span><span style="color:#fff2d7">@</span><span style="color:#f1cda2">%</span><span style="color:#f2cca0">%</span><span style="color:#ebc79b">#</span><span style="color:#deb98d">#</span><span style="color:#d2af86">#</span><span style="color:#b79875">*</span><span style="color:#d0af87">#</span><span style="color:#f9d3a5">%</span><span style="color:#fad4a5">%%</span><span style="color:#f3cea0">%</span><span style="color:#f2cda0">%</span><span style="color:#ffe5c3">%</span><span style="color:#fffff4">@</span><span style="color:#fff8e8">@</span><span style="color:#fff4e2">@</span><span style="color:#fffae3">@</span><span style="color:#fff8e0">@</span><span style="color:#ffeed1">@</span><span style="color:#f0cda1">%</span><span style="color:#f1cfa3">%</span><span style="color:#d5b38c">#</span><span style="color:#ac8f71">*</span>                  
+             <span style="color:#30251c">=</span><span style="color:#ab8e6c">*</span><span style="color:#c6a67d">*</span><span style="color:#b0926d">*</span><span style="color:#b0906c">*</span><span style="color:#b1916d">*</span><span style="color:#a88a67">*</span><span style="color:#aa8c6a">*</span><span style="color:#ae906d">*</span><span style="color:#af906d">*</span><span style="color:#8f7457">*</span><span style="color:#634a37">=</span><span style="color:#674c37">+</span><span style="color:#7f6248">+</span><span style="color:#aa8d6a">*</span><span style="color:#ab8d6a">**</span><span style="color:#ab8d6b">*</span><span style="color:#ac8f6c">*</span><span style="color:#b0926f">*</span><span style="color:#f1cda0">%</span><span style="color:#f2cca0">%</span><span style="color:#f2cda0">%%%%</span><span style="color:#f3cea1">%</span><span style="color:#f3cea2">%</span><span style="color:#f2cea2">%</span><span style="color:#f2cea1">%</span><span style="color:#f3cea1">%</span><span style="color:#f3cfa3">%</span><span style="color:#f3cea2">%%</span><span style="color:#f2cda0">%</span><span style="color:#eac599">#</span><span style="color:#ddb98d">#</span><span style="color:#bf9f7a">*</span><span style="color:#b79876">*</span><span style="color:#bf9f7a">*</span><span style="color:#f9d3a5">%</span><span style="color:#fad5a6">%</span><span style="color:#fbd5a6">%</span><span style="color:#f9d4a4">%</span><span style="color:#f0cb9e">%</span><span style="color:#f2cda0">%</span><span style="color:#f2cd9f">%</span><span style="color:#f2cca0">%</span><span style="color:#f2cda0">%%%%</span><span style="color:#f1cda0">%</span><span style="color:#f0cb9e">%</span><span style="color:#cdab82">*</span><span style="color:#ab9173">*</span>                  
+              <span style="color:#6c5b47">+</span><span style="color:#cdaa81">*</span><span style="color:#cba87f">*</span><span style="color:#bb9973">*</span><span style="color:#b4956f">*</span><span style="color:#ae906b">*</span><span style="color:#a98b68">*</span><span style="color:#ae8f6d">**</span><span style="color:#ad8f6d">*</span><span style="color:#987c5e">*</span><span style="color:#6e523b">+</span><span style="color:#947859">*</span><span style="color:#aa8d6a">*</span><span style="color:#ab8d6a">*</span><span style="color:#aa8d6b">*</span><span style="color:#aa8d6a">*</span><span style="color:#ab8d6b">*</span><span style="color:#ac8f6c">*</span><span style="color:#edc89d">#</span><span style="color:#f3cca0">%</span><span style="color:#f3cea1">%%</span><span style="color:#f3cda1">%</span><span style="color:#f2cda0">%%</span><span style="color:#f3cca0">%</span><span style="color:#f3cd9f">%</span><span style="color:#f3cda0">%</span><span style="color:#f2cca0">%</span><span style="color:#f3cca0">%</span><span style="color:#f3cd9f">%%</span><span style="color:#f1cc9f">%</span><span style="color:#e8c497">#</span><span style="color:#d5b187">#</span><span style="color:#b89876">*</span><span style="color:#b89976">*</span><span style="color:#ba9976">*</span><span style="color:#e9c59a">#</span><span style="color:#fad5a6">%</span><span style="color:#fad4a5">%</span><span style="color:#fbd5a6">%</span><span style="color:#f4cea1">%</span><span style="color:#f2cd9f">%</span><span style="color:#f3cea0">%</span><span style="color:#f2cc9e">%</span><span style="color:#f1cc9e">%</span><span style="color:#f1cda0">%</span><span style="color:#f1cb9e">%</span><span style="color:#f0cb9e">#</span><span style="color:#f0cb9f">%</span><span style="color:#f1cca0">%</span><span style="color:#cba981">*</span><span style="color:#937c61">*</span>                  
+               <span style="color:#a68d6f">*</span><span style="color:#d1af86">#</span><span style="color:#ccab81">*</span><span style="color:#b99b75">*</span><span style="color:#b1936f">*</span><span style="color:#a98b68">*</span><span style="color:#ad8e6c">*</span><span style="color:#ae8e6d">*</span><span style="color:#ae8f6d">**</span><span style="color:#9f8261">*</span><span style="color:#a98d6a">*</span><span style="color:#ab8e6b">*</span><span style="color:#aa8c6a">*</span><span style="color:#ab8c6a">*</span><span style="color:#ab8d6a">*</span><span style="color:#ab8d6b">*</span><span style="color:#ab8e6b">*</span><span style="color:#e7c398">#</span><span style="color:#f2cca0">%%%%</span><span style="color:#f2cda0">%</span><span style="color:#f2cc9f">%</span><span style="color:#f3cd9e">%</span><span style="color:#f2cca0">%</span><span style="color:#f2cda0">%</span><span style="color:#f2cd9f">%</span><span style="color:#f2cc9e">%%</span><span style="color:#f2cd9f">%</span><span style="color:#f0ca9d">#</span><span style="color:#e7c296">#</span><span style="color:#c4a27c">*</span><span style="color:#b69773">*</span><span style="color:#b79875">*</span><span style="color:#b99976">*</span><span style="color:#ceac85">#</span><span style="color:#fad4a6">%</span><span style="color:#fbd5a6">%%</span><span style="color:#f9d4a5">%</span><span style="color:#f2cda0">%</span><span style="color:#f3cca0">%</span><span style="color:#f2cca0">%%%</span><span style="color:#f0ca9f">#</span><span style="color:#f0ca9e">##</span><span style="color:#eec99d">#</span><span style="color:#cba981">*</span><span style="color:#5d5040">+</span>                  
+                <span style="color:#c5a77f">*</span><span style="color:#d2b086">#</span><span style="color:#d0af85">#</span><span style="color:#bd9e77">*</span><span style="color:#ac8e6b">*</span><span style="color:#ad8f6c">**</span><span style="color:#ae8f6c">**</span><span style="color:#ad8f6d">*</span><span style="color:#ac8f6c">*</span><span style="color:#ac8e6b">*</span><span style="color:#ac8e6c">*</span><span style="color:#ab8e6b">*</span><span style="color:#aa8d6b">*</span><span style="color:#ab8e6b">*</span><span style="color:#ac8e6c">*</span><span style="color:#e1be94">#</span><span style="color:#f1ca9f">#</span><span style="color:#f1cb9f">%</span><span style="color:#f1cc9f">%</span><span style="color:#f1cca0">%</span><span style="color:#f1cc9f">%</span><span style="color:#f0cc9f">%</span><span style="color:#f1cc9f">%</span><span style="color:#f1cca0">%</span><span style="color:#f2cda0">%%</span><span style="color:#f1cca0">%</span><span style="color:#f2cc9f">%%</span><span style="color:#f0cb9e">#</span><span style="color:#e5c195">#</span><span style="color:#b79873">*</span><span style="color:#b69774">*</span><span style="color:#b79775">*</span><span style="color:#b99975">*</span><span style="color:#bc9b77">*</span><span style="color:#f2cda0">%</span><span style="color:#fad4a5">%</span><span style="color:#fbd5a7">%</span><span style="color:#fcd6a7">%</span><span style="color:#f6d0a2">%</span><span style="color:#f1cc9f">%</span><span style="color:#f1cb9e">%</span><span style="color:#f1cb9d">%</span><span style="color:#f1cb9e">%</span><span style="color:#f1ca9e">##</span><span style="color:#f0ca9e">#</span><span style="color:#ebc599">#</span><span style="color:#c2a17a">*</span>                   
+                <span style="color:#685947">+</span><span style="color:#d0af86">#</span><span style="color:#cfad85">#</span><span style="color:#c8a67f">*</span><span style="color:#bc9e78">*</span><span style="color:#af926f">*</span><span style="color:#ac8f6c">*</span><span style="color:#ac8f6d">**</span><span style="color:#ac8f6c">*</span><span style="color:#ac8f6d">*</span><span style="color:#ac906d">*</span><span style="color:#ac8f6d">*</span><span style="color:#ac8f6c">*</span><span style="color:#ab8e6b">*</span><span style="color:#ab8e6c">*</span><span style="color:#ac8f6c">*</span><span style="color:#ddbb91">#</span><span style="color:#f1cb9f">%</span><span style="color:#f2cda0">%%%</span><span style="color:#f1cca0">%</span><span style="color:#f1cc9f">%</span><span style="color:#f0ca9e">#</span><span style="color:#f0cb9e">#</span><span style="color:#f0cb9f">%%</span><span style="color:#f1cb9f">%</span><span style="color:#f1cc9f">%</span><span style="color:#f2cca0">%</span><span style="color:#f1cc9f">%</span><span style="color:#dab98f">#</span><span style="color:#b69873">*</span><span style="color:#b69774">*</span><span style="color:#b69775">*</span><span style="color:#b69875">*</span><span style="color:#b79875">*</span><span style="color:#d4b189">#</span><span style="color:#ebc79b">#</span><span style="color:#eac89b">#</span><span style="color:#eac79b">#</span><span style="color:#eac69b">#</span><span style="color:#efcb9f">#</span><span style="color:#f0ca9e">#</span><span style="color:#f0ca9d">###</span><span style="color:#f0ca9e">#</span><span style="color:#f0ca9d">#</span><span style="color:#e7c297">#</span><span style="color:#957e63">*</span>                   
+                 <span style="color:#9b8265">*</span><span style="color:#c6a47d">*</span><span style="color:#c4a37d">*</span><span style="color:#c1a27c">*</span><span style="color:#b39571">*</span><span style="color:#ab8e6c">**</span><span style="color:#ac8f6c">*</span><span style="color:#ac8f6d">*</span><span style="color:#ad8f6c">*</span><span style="color:#ad8f6d">*</span><span style="color:#ac8f6c">*</span><span style="color:#ac8e6b">*</span><span style="color:#ab8d6b">*</span><span style="color:#aa8d6a">*</span><span style="color:#ac8f6c">*</span><span style="color:#d9b78e">#</span><span style="color:#f1cb9f">%</span><span style="color:#f1cc9f">%</span><span style="color:#f0cb9f">%</span><span style="color:#efca9e">#</span><span style="color:#eec99d">#</span><span style="color:#eec99c">#</span><span style="color:#edc89c">##</span><span style="color:#edc89b">#</span><span style="color:#ecc79b">#</span><span style="color:#ecc79a">#</span><span style="color:#ebc79a">#</span><span style="color:#ecc79b">#</span><span style="color:#ebc79a">#</span><span style="color:#d4b38a">#</span><span style="color:#ac8f6c">*</span><span style="color:#a88c6a">*</span><span style="color:#a58967">*</span><span style="color:#a38865">*</span><span style="color:#aa8e6b">*</span><span style="color:#d0ae84">#</span><span style="color:#d3b187">#</span><span style="color:#d4b288">##</span><span style="color:#dbb78d">#</span><span style="color:#e9c498">#</span><span style="color:#eac599">#</span><span style="color:#ebc69a">##</span><span style="color:#ecc699">#</span><span style="color:#ecc69a">#</span><span style="color:#ecc79b">#</span><span style="color:#e0bd91">#</span><span style="color:#554939">=</span>                   
+                   <span style="color:#6f5e49">+</span><span style="color:#a98c6b">*</span><span style="color:#b49573">*</span><span style="color:#ab8d6b">*</span><span style="color:#ab8e6b">*</span><span style="color:#ac8f6d">**</span><span style="color:#ac8f6c">*</span><span style="color:#ac8e6b">*</span><span style="color:#ab8d6b">*</span><span style="color:#aa8d6a">*</span><span style="color:#aa8c6a">*</span><span style="color:#aa8d6b">*</span><span style="color:#af916f">*</span><span style="color:#c9a780">*</span><span style="color:#e5bf94">#</span><span style="color:#e6c095">#</span><span style="color:#e7c295">#</span><span style="color:#e7c296">##</span><span style="color:#e6c295">#</span><span style="color:#e6c195">#</span><span style="color:#e7c195">###</span><span style="color:#e7c295">#</span><span style="color:#e6c295">#</span><span style="color:#e5c294">#</span><span style="color:#e5c194">#</span><span style="color:#e4bf94">#</span><span style="color:#dbb88e">#</span><span style="color:#be9f78">*</span><span style="color:#a78a68">*</span><span style="color:#a68a67">*</span><span style="color:#c9a880">*</span><span style="color:#d3b086">#</span><span style="color:#d4b186">#</span><span style="color:#d4b187">#</span><span style="color:#dab58b">#</span><span style="color:#e5be93">#</span><span style="color:#e5bf93">#</span><span style="color:#e5bf94">#</span><span style="color:#e5bf93">#</span><span style="color:#e5bf94">#</span><span style="color:#e6c095">##</span><span style="color:#e5c195">#</span><span style="color:#8b765c">*</span>                    
+                     <span style="color:#44392d">=</span><span style="color:#9e8464">*</span><span style="color:#aa8e6a">*</span><span style="color:#ab8e6b">*</span><span style="color:#ab8e6c">*</span><span style="color:#aa8d6b">*</span><span style="color:#aa8d6a">*</span><span style="color:#ab8e6b">*</span><span style="color:#aa8d6a">**</span><span style="color:#ae906e">*</span><span style="color:#be9d78">*</span><span style="color:#c09e7a">*</span><span style="color:#d0ad84">#</span><span style="color:#e6c194">#</span><span style="color:#e7c295">#</span><span style="color:#e9c395">#</span><span style="color:#e8c396">#</span><span style="color:#e8c296">#</span><span style="color:#e7c296">#</span><span style="color:#e7c295">#####</span><span style="color:#e6c195">##</span><span style="color:#e5c094">#</span><span style="color:#e4bf93">#</span><span style="color:#e4bf92">#</span><span style="color:#ddb98e">#</span><span style="color:#d0ad84">#</span><span style="color:#e1bd92">#</span><span style="color:#e3be92">#</span><span style="color:#e4bf93">##</span><span style="color:#e5c094">#</span><span style="color:#e6c094">#</span><span style="color:#e5bf93">#</span><span style="color:#e5be93">#</span><span style="color:#e5be92">##</span><span style="color:#e5bf93">#</span><span style="color:#e5c094">#</span><span style="color:#dbb98f">#</span>                     
+                      <span style="color:#816c52">+</span><span style="color:#a38866">*</span><span style="color:#aa8d6b">*</span><span style="color:#ab8d6d">*</span><span style="color:#aa8d6b">*</span><span style="color:#aa8e6b">*</span><span style="color:#ab8e6c">*</span><span style="color:#a98d6b">*</span><span style="color:#ab8e6b">*</span><span style="color:#bb9b76">*</span><span style="color:#bf9e79">**</span><span style="color:#c09f7a">*</span><span style="color:#d3b086">#</span><span style="color:#e6c094">#</span><span style="color:#e8c295">#</span><span style="color:#e8c296">##</span><span style="color:#e9c296">#</span><span style="color:#e9c497">#</span><span style="color:#e8c396">#</span><span style="color:#e7c195">##</span><span style="color:#e7c295">###</span><span style="color:#e6c195">#</span><span style="color:#e6c094">#</span><span style="color:#e5c094">#</span><span style="color:#e4c093">#</span><span style="color:#edc799">#</span><span style="color:#f3cd9e">%</span><span style="color:#f3cd9f">%</span><span style="color:#f2cd9f">%</span><span style="color:#efca9d">#</span><span style="color:#e6c295">#</span><span style="color:#e7c295">#</span><span style="color:#e6c092">#</span><span style="color:#e6c094">###</span><span style="color:#e5c094">#</span><span style="color:#e3bf93">#</span><span style="color:#998163">*</span>                     
+                      <span style="color:#7b664e">+</span><span style="color:#907659">*</span><span style="color:#aa8d6b">**</span><span style="color:#aa8c6d">*</span><span style="color:#aa8c6c">*</span><span style="color:#a98c6c">*</span><span style="color:#ab8d6c">*</span><span style="color:#b99975">*</span><span style="color:#be9d78">*</span><span style="color:#be9e79">*</span><span style="color:#bc9f79">*</span><span style="color:#bc9d79">*</span><span style="color:#c09f7a">*</span><span style="color:#d4b187">#</span><span style="color:#e7c195">#</span><span style="color:#e8c195">#</span><span style="color:#e9c296">#</span><span style="color:#e9c397">##</span><span style="color:#e8c296">#</span><span style="color:#e6c195">#</span><span style="color:#e7c195">#</span><span style="color:#e6c295">##</span><span style="color:#e7c295">#</span><span style="color:#e6c195">#</span><span style="color:#e5c194">#</span><span style="color:#e5c195">#</span><span style="color:#e5c094">#</span><span style="color:#f0cb9d">#</span><span style="color:#f4cea1">%</span><span style="color:#f4cea0">%</span><span style="color:#f4ce9f">%</span><span style="color:#eec99b">#</span><span style="color:#e5bf93">#</span><span style="color:#e5c094">#</span><span style="color:#e6c094">#</span><span style="color:#e7c094">#</span><span style="color:#e6c194">#</span><span style="color:#e7c195">#</span><span style="color:#e6c194">#</span><span style="color:#d8b68d">#</span><span style="color:#54483b">=</span>                     
+                      <span style="color:#77614a">+</span><span style="color:#856d52">*</span><span style="color:#9a8060">*</span><span style="color:#aa8d6a">*</span><span style="color:#ab8d6c">**</span><span style="color:#a98c6a">*</span><span style="color:#b89874">*</span><span style="color:#be9c78">*</span><span style="color:#be9d78">*</span><span style="color:#bd9d78">***</span><span style="color:#be9e78">*</span><span style="color:#bf9e79">*</span><span style="color:#d5b288">#</span><span style="color:#e7c195">##</span><span style="color:#e8c296">#</span><span style="color:#e7c296">#</span><span style="color:#e7c196">#</span><span style="color:#e7c195">#</span><span style="color:#d1af86">#</span><span style="color:#b89a76">*</span><span style="color:#b29471">*</span><span style="color:#ad8f6e">*</span><span style="color:#a7896a">*</span><span style="color:#a28566">*</span><span style="color:#9a7f61">*</span><span style="color:#977c5f">*</span><span style="color:#977d5f">*</span><span style="color:#9f8364">*</span><span style="color:#a58969">*</span><span style="color:#ab8e6e">*</span><span style="color:#ad8f6f">*</span><span style="color:#b79875">*</span><span style="color:#d2b087">#</span><span style="color:#e5bf93">#</span><span style="color:#e6bf94">##</span><span style="color:#e6c094">#</span><span style="color:#e1bd92">#</span><span style="color:#bd9f7b">*</span>                      
+                      <span style="color:#746048">+</span><span style="color:#846d52">*</span><span style="color:#8c7457">*</span><span style="color:#aa8d6b">*</span><span style="color:#a88c6a">*</span><span style="color:#a88c69">*</span><span style="color:#b49572">*</span><span style="color:#be9c78">**</span><span style="color:#bd9d77">*</span><span style="color:#bc9c77">*</span><span style="color:#bc9d77">*</span><span style="color:#bd9d78">*</span><span style="color:#be9e79">*</span><span style="color:#be9f79">*</span><span style="color:#bea07a">*</span><span style="color:#dbb78c">#</span><span style="color:#e6c094">#</span><span style="color:#e6c194">#</span><span style="color:#e7c195">#</span><span style="color:#e6c195">##</span><span style="color:#e5c093">#</span><span style="color:#e3be92">#</span><span style="color:#e2bd90">#</span><span style="color:#e2bc90">#</span><span style="color:#e2bc91">#</span><span style="color:#e2bd91">#</span><span style="color:#e4bf92">#</span><span style="color:#e6c195">#</span><span style="color:#f2cc9f">%</span><span style="color:#f2cda0">%</span><span style="color:#f3ce9f">%%</span><span style="color:#edc79a">#</span><span style="color:#e6c194">##</span><span style="color:#e5bf93">#</span><span style="color:#e5be93">##</span><span style="color:#e4bf93">#</span><span style="color:#d2b188">#</span><span style="color:#917b60">*</span>                      
+                      <span style="color:#736048">+</span><span style="color:#866f54">*</span><span style="color:#897056">*</span><span style="color:#977e5f">*</span><span style="color:#a88c69">*</span><span style="color:#af926f">*</span><span style="color:#bc9c78">*</span><span style="color:#bc9d77">**</span><span style="color:#bb9d77">**</span><span style="color:#bc9d77">*</span><span style="color:#bb9e78">*</span><span style="color:#bd9e78">*</span><span style="color:#be9e78">*</span><span style="color:#be9e79">*</span><span style="color:#c0a07a">*</span><span style="color:#dfba8f">#</span><span style="color:#e6c094">##</span><span style="color:#e6c194">#</span><span style="color:#e5c194">#</span><span style="color:#e5c094">#</span><span style="color:#e4bf93">#</span><span style="color:#e4bf92">#</span><span style="color:#e3be91">##</span><span style="color:#e3bf92">#</span><span style="color:#e4bf92">#</span><span style="color:#e8c396">#</span><span style="color:#f2cc9e">%</span><span style="color:#f3cd9f">%</span><span style="color:#f4ce9f">%</span><span style="color:#f3ce9f">%</span><span style="color:#ebc698">#</span><span style="color:#e5c093">##</span><span style="color:#e5c094">#</span><span style="color:#e6c094">##</span><span style="color:#dcb98e">#</span><span style="color:#cdac85">#</span><span style="color:#5a4e3e">+</span>                      
+                      <span style="color:#746149">+</span><span style="color:#856e54">*</span><span style="color:#8b735a">*</span><span style="color:#887055">*</span><span style="color:#aa8e6b">*</span><span style="color:#bc9b78">*</span><span style="color:#bd9c78">*</span><span style="color:#bc9c77">*</span><span style="color:#bd9c77">*</span><span style="color:#bc9d77">*</span><span style="color:#bd9d78">*</span><span style="color:#bc9d78">*</span><span style="color:#bc9d77">*</span><span style="color:#bd9d78">*</span><span style="color:#be9d78">*</span><span style="color:#bc9c77">**</span><span style="color:#c1a07a">*</span><span style="color:#dfbb8f">#</span><span style="color:#e6c093">##</span><span style="color:#e5c094">#</span><span style="color:#e6c094">#</span><span style="color:#e5c093">#</span><span style="color:#e4bf93">###</span><span style="color:#e4bf92">#</span><span style="color:#e3be92">#</span><span style="color:#ebc598">#</span><span style="color:#f2cc9d">%</span><span style="color:#f4ce9f">%</span><span style="color:#f3ce9f">%</span><span style="color:#f3cd9e">%</span><span style="color:#e9c397">#</span><span style="color:#e6c194">##</span><span style="color:#e7c195">#</span><span style="color:#e6c094">#</span><span style="color:#e4c094">#</span><span style="color:#d2b189">#</span><span style="color:#a28a6d">*</span>                       
+                      <span style="color:#735f48">+</span><span style="color:#856e53">*</span><span style="color:#b89a77">*</span><span style="color:#b89a74">*</span><span style="color:#9a8060">*</span><span style="color:#9a7f62">*</span><span style="color:#a18566">*</span><span style="color:#b39572">*</span><span style="color:#bc9c77">**</span><span style="color:#bc9c78">*</span><span style="color:#bc9c77">****</span><span style="color:#bd9c77">*</span><span style="color:#bc9c77">*</span><span style="color:#bc9c78">*</span><span style="color:#c1a17b">*</span><span style="color:#e1bb90">#</span><span style="color:#e6c093">#</span><span style="color:#e6c092">#</span><span style="color:#e6c093">#</span><span style="color:#e5bf93">#####</span><span style="color:#e4be92">#</span><span style="color:#eec99b">#</span><span style="color:#f3cd9e">%</span><span style="color:#f4cea0">%</span><span style="color:#f4cd9f">%</span><span style="color:#f3cd9f">%</span><span style="color:#e7c195">#</span><span style="color:#e7c194">#</span><span style="color:#e6c195">##</span><span style="color:#e7c195">#</span><span style="color:#d7b48a">#</span><span style="color:#a88c6e">*</span>                        
+                      <span style="color:#735f48">+</span><span style="color:#876f54">*</span><span style="color:#c5a67f">*</span><span style="color:#d1b086">#</span><span style="color:#c5a57e">*</span><span style="color:#a68a69">*</span><span style="color:#9a8162">*</span><span style="color:#91795d">*</span><span style="color:#91795c">*</span><span style="color:#9b8162">*</span><span style="color:#ae906e">*</span><span style="color:#bb9c77">*</span><span style="color:#bb9c76">*</span><span style="color:#bc9c77">*</span><span style="color:#bd9d78">*</span><span style="color:#be9d78">***</span><span style="color:#be9e77">*</span><span style="color:#c7a57e">*</span><span style="color:#e3be92">#</span><span style="color:#e5bf93">##</span><span style="color:#e6c094">#</span><span style="color:#e5c094">#</span><span style="color:#e4bf93">#</span><span style="color:#e5bf93">#</span><span style="color:#e4bf93">#</span><span style="color:#e4bf92">#</span><span style="color:#f2cc9d">%</span><span style="color:#f3ce9f">%</span><span style="color:#f4ce9f">%%</span><span style="color:#f2cc9e">%</span><span style="color:#e6c195">#</span><span style="color:#e7c195">##</span><span style="color:#e6c194">#</span><span style="color:#e2bc92">#</span><span style="color:#b29775">*</span>                         
+                      <span style="color:#7f6a50">+</span><span style="color:#887155">*</span><span style="color:#cdac84">#</span><span style="color:#d2b089">#</span><span style="color:#d3b288">#</span><span style="color:#ceae84">#</span><span style="color:#ad916f">*</span><span style="color:#9e8566">*</span><span style="color:#9d8566">*</span><span style="color:#967e60">*</span><span style="color:#8c7559">*</span><span style="color:#897257">*</span><span style="color:#998162">*</span><span style="color:#aa8e6b">*</span><span style="color:#ba9b76">*</span><span style="color:#bc9c78">*</span><span style="color:#bd9c77">*</span><span style="color:#be9d78">**</span><span style="color:#bf9e79">*</span><span style="color:#c8a77f">*</span><span style="color:#e2be91">#</span><span style="color:#e6c092">#</span><span style="color:#e6bf93">#</span><span style="color:#e5bf93">##</span><span style="color:#e4bf93">#</span><span style="color:#e4c093">#</span><span style="color:#e6c194">#</span><span style="color:#f2cd9e">%</span><span style="color:#f3cd9f">%</span><span style="color:#f3ce9f">%</span><span style="color:#f3cd9e">%</span><span style="color:#efca9c">#</span><span style="color:#e6c195">#</span><span style="color:#e7c295">##</span><span style="color:#e6c094">#</span><span style="color:#b59873">*</span>                          
+                     <span style="color:#504537">=</span><span style="color:#927b5f">*</span><span style="color:#91785c">*</span><span style="color:#d4b38b">#</span><span style="color:#d5b389">#</span><span style="color:#d5b489">##</span><span style="color:#d4b389">#</span><span style="color:#b59874">*</span><span style="color:#9f8465">*</span><span style="color:#9c8463">*</span><span style="color:#9d8465">*</span><span style="color:#9b8364">*</span><span style="color:#90795c">*</span><span style="color:#816c53">+</span><span style="color:#816b51">+</span><span style="color:#947b5e">*</span><span style="color:#ac8f6d">*</span><span style="color:#bc9d77">*</span><span style="color:#bb9d77">*</span><span style="color:#bd9d78">*</span><span style="color:#be9e79">*</span><span style="color:#cba981">*</span><span style="color:#e4bf92">#</span><span style="color:#e4bf93">#</span><span style="color:#e5bf93">##</span><span style="color:#e4bf93">##</span><span style="color:#e8c396">#</span><span style="color:#f2cd9e">%</span><span style="color:#f3cd9e">%%</span><span style="color:#f2cd9e">%</span><span style="color:#edc89a">#</span><span style="color:#e5c094">#</span><span style="color:#e7c195">#</span><span style="color:#e6c196">#</span><span style="color:#cfae87">#</span>                           
+                     <span style="color:#998265">*</span><span style="color:#a18667">*</span><span style="color:#987c5e">*</span><span style="color:#d7b489">#</span><span style="color:#d7b488">#</span><span style="color:#d7b489">##</span><span style="color:#d6b389">#</span><span style="color:#d5b389">#</span><span style="color:#c1a17b">*</span><span style="color:#a08565">*</span><span style="color:#9d8464">**</span><span style="color:#9f8566">*</span><span style="color:#a48868">*</span><span style="color:#b79a76">*</span><span style="color:#aa8e6d">*</span><span style="color:#987f62">*</span><span style="color:#8e765a">*</span><span style="color:#997f61">*</span><span style="color:#b09371">*</span><span style="color:#bd9e79">*</span><span style="color:#bf9f7a">*</span><span style="color:#d0ae85">#</span><span style="color:#e4bf92">#</span><span style="color:#e5bf93">###</span><span style="color:#e4bf93">#</span><span style="color:#eac598">#</span><span style="color:#f2cd9e">%</span><span style="color:#f3cd9f">%%%</span><span style="color:#edc69a">#</span><span style="color:#e7c095">#</span><span style="color:#e6c196">#</span><span style="color:#e3c095">#</span><span style="color:#524638">=</span>                           
+                    <span style="color:#544637">=</span><span style="color:#b89977">*</span><span style="color:#b39673">*</span><span style="color:#a48766">*</span><span style="color:#d6b388">#</span><span style="color:#d6b389">###</span><span style="color:#d5b389">##</span><span style="color:#d6b389">#</span><span style="color:#cbaa83">*</span><span style="color:#a68a69">*</span><span style="color:#a08466">*</span><span style="color:#a18466">*</span><span style="color:#bd9d79">*</span><span style="color:#cba982">*</span><span style="color:#ccab83">*</span><span style="color:#cdac83">#</span><span style="color:#cead85">#</span><span style="color:#cbaa82">*</span><span style="color:#b99b76">*</span><span style="color:#ae916f">*</span><span style="color:#b39572">*</span><span style="color:#b89a75">*</span><span style="color:#d5b289">#</span><span style="color:#e4bf93">#</span><span style="color:#e4bf94">#</span><span style="color:#e3be93">#</span><span style="color:#d6b48a">#</span><span style="color:#d2b289">#</span><span style="color:#d2b28a">#</span><span style="color:#cfb089">#</span><span style="color:#ccad86">#</span><span style="color:#cdab86">#</span><span style="color:#d0ae87">#</span><span style="color:#d7b58c">#</span><span style="color:#d0b08a">#</span><span style="color:#615342">+</span>                            
+                    <span style="color:#9e8567">*</span><span style="color:#b79976">*</span><span style="color:#b89976">*</span><span style="color:#b99b75">*</span><span style="color:#d6b58a">#</span><span style="color:#d6b388">#</span><span style="color:#d6b488">#</span><span style="color:#d6b489">#</span><span style="color:#d5b389">###</span><span style="color:#d4b389">#</span><span style="color:#d0b087">#</span><span style="color:#b19471">*</span><span style="color:#aa8e6c">*</span><span style="color:#ccaa83">*</span><span style="color:#ccab83">*</span><span style="color:#cdad83">#</span><span style="color:#cead83">##</span><span style="color:#d0ae84">#</span><span style="color:#d1b086">#</span><span style="color:#d4b187">#</span><span style="color:#d4b389">#</span><span style="color:#d2b188">#</span><span style="color:#c8a881">*</span><span style="color:#d3b289">#</span><span style="color:#caab84">*</span><span style="color:#bea17b">*</span><span style="color:#bda17b">*</span><span style="color:#c3a680">*</span><span style="color:#c7a983">*</span><span style="color:#c7a882">*</span><span style="color:#caab85">*</span><span style="color:#ccad84">#</span><span style="color:#cfaf86">#</span><span style="color:#a78e6f">*</span>                              
+                   <span style="color:#594c3c">=</span><span style="color:#b69976">*</span><span style="color:#b89a77">*</span><span style="color:#c5a57f">*</span><span style="color:#d3b289">#</span><span style="color:#d7b58b">##</span><span style="color:#d6b48a">#</span><span style="color:#d6b489">#</span><span style="color:#d6b389">#</span><span style="color:#d5b389">#</span><span style="color:#d4b289">#</span><span style="color:#d4b48a">#</span><span style="color:#d3b389">#</span><span style="color:#d3b289">#</span><span style="color:#d7b58b">#</span><span style="color:#dcba8f">#</span><span style="color:#dab88e">#</span><span style="color:#d8b58c">#</span><span style="color:#d4b289">#</span><span style="color:#d1b086">#</span><span style="color:#d0af86">#</span><span style="color:#d1b086">#</span><span style="color:#d3b188">#</span><span style="color:#d3b288">#</span><span style="color:#d3b188">#</span><span style="color:#d3b28a">#</span><span style="color:#d8b78d">#</span><span style="color:#dcba90">#</span><span style="color:#e1be93">#</span><span style="color:#e6c397">#</span><span style="color:#e7c398">#</span><span style="color:#e5c297">#</span><span style="color:#dfbc90">#</span><span style="color:#d8b589">#</span><span style="color:#d9b68a">#</span><span style="color:#d9b68b">#</span><span style="color:#d7b58c">#</span><span style="color:#bc9f7d">*</span>                             
+                   <span style="color:#a78c6d">*</span><span style="color:#c9a884">*</span><span style="color:#d6b58c">#</span><span style="color:#d9b78e">#</span><span style="color:#d9b78d">#</span><span style="color:#dab78d">#</span><span style="color:#d9b78d">#</span><span style="color:#d8b68c">#</span><span style="color:#d8b58b">#</span><span style="color:#d6b48a">#</span><span style="color:#d6b38a">##</span><span style="color:#d5b48d">#</span><span style="color:#d4b38b">#</span><span style="color:#dfbc92">#</span><span style="color:#e9c599">#</span><span style="color:#e9c59a">#</span><span style="color:#e9c599">#</span><span style="color:#e8c699">#</span><span style="color:#e8c69a">##</span><span style="color:#e7c498">#</span><span style="color:#e4c195">#</span><span style="color:#e3c095">#</span><span style="color:#e3c195">#</span><span style="color:#e4c195">#</span><span style="color:#e6c397">#</span><span style="color:#e6c497">#</span><span style="color:#e9c498">#</span><span style="color:#eac398">#</span><span style="color:#e9c296">#</span><span style="color:#e8c397">#</span><span style="color:#e8c497">#</span><span style="color:#e6c296">#</span><span style="color:#d9b78b">#</span><span style="color:#d8b58b">#</span><span style="color:#d8b58c">#</span><span style="color:#d8b58d">#</span><span style="color:#a0876a">*</span>                             
+                 <span style="color:#3f372e">=</span><span style="color:#76644f">+</span><span style="color:#c9aa85">*</span><span style="color:#d1b18a">#</span><span style="color:#d7b68e">#</span><span style="color:#dab88e">##</span><span style="color:#d9b88e">#</span><span style="color:#d8b790">#</span><span style="color:#d8b78f">#</span><span style="color:#d8b78e">#</span><span style="color:#d7b68e">#</span><span style="color:#d6b58d">#</span><span style="color:#d5b48c">#</span><span style="color:#d5b48d">#</span><span style="color:#debc93">#</span><span style="color:#e9c69a">#</span><span style="color:#eac69a">#</span><span style="color:#ebc69b">#</span><span style="color:#ebc79b">##</span><span style="color:#eac79b">##</span><span style="color:#eac79c">#</span><span style="color:#eac59a">#</span><span style="color:#e9c69a">#</span><span style="color:#e8c599">#</span><span style="color:#e8c699">#</span><span style="color:#e8c599">#</span><span style="color:#e8c498">#</span><span style="color:#e9c498">##</span><span style="color:#e8c498">##</span><span style="color:#e8c599">#</span><span style="color:#eac69a">#</span><span style="color:#e6c297">#</span><span style="color:#dbb88e">#</span><span style="color:#d5b48c">#</span><span style="color:#bb9d7b">*</span>                              </pre>
+      </div>
+      <span class="duo-seam" aria-hidden="true"></span>
+      <span class="duo-label duo-label-render" aria-hidden="true">рендер</span>
+      <span class="duo-label duo-label-text" aria-hidden="true">текст</span>
+      <input class="duo-range" id="seam" type="range" min="2" max="98" step="0.5" value="50" aria-label="Граница между портретом и его текстовой версией">
+      <span class="duo-knob" aria-hidden="true"><i></i><i></i></span>
+    </div>
+    <p class="duo-note duo-note-right">87 × 52 символа<br>JetBrains Mono, 800</p>
   </div>
 
-  <div class="body" id="body"></div>
-</div>
+  <div class="hero-copy">
+    <h1 class="hero-name">Greg<span class="dot">.</span></h1>
+    <div class="hero-side">
+      <p class="hero-lead">Пишу софт: системный C++, бэкенд и CLI на Go, скрипты и ML на Python.</p>
+      <p class="hero-actions">
+        <a class="btn" href="#projects">Смотреть проекты</a>
+        <a class="btn btn-ghost" href="#terminal">Открыть терминал</a>
+      </p>
+    </div>
+  </div>
+</header>
 
-<script>
-(function(){
-  const body = document.getElementById('body');
+<main id="main">
 
-  const PROMPT = '<span class="prompt"><span class="user">greg</span><span class="at">@</span>greqx<span class="colon">:</span><span class="path">~</span><span class="dollar">$</span></span>';
-  const SCRIPT = ['neofetch', 'whoami', 'cat stack.txt', 'cat projects.txt', 'cat contact.txt'];
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  <section class="section intro" id="about" aria-labelledby="h-about">
+    <div class="wrap intro-grid">
+      <h2 class="intro-title" id="h-about">Привет,<br>я Greg<span class="accent">.</span></h2>
+      <div class="intro-text">
+        <p class="lead">Пишу программы на C++, Go и Python. Среди проектов: терминальный торрент-клиент, музыкальный плеер для Linux, VPN-клиент для Windows и трансформер, который сочиняет фортепианные лупы.</p>
+        <p>Ещё одно направление: машинное обучение. <span class="mono">midia</span> обучена с нуля на коллекции MIDI и пишет музыку в стиле старых игровых саундтреков.</p>
+      </div>
+    </div>
+  </section>
 
-  const sleep = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
-  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const scrollDown = () => { body.scrollTop = body.scrollHeight; };
+  <section class="section stack" id="stack" aria-labelledby="h-stack">
+    <div class="wrap">
+      <div class="stack-head">
+        <h2 id="h-stack">На чём пишу<span class="accent">.</span></h2>
+        <p>Основной язык: C++. Ещё Go и Python.</p>
+      </div>
+      <ul class="lang-list">
+        <li class="lang-row">
+          <span class="lang-name">C++</span>
+          <span class="lang-note">Системный уровень и основа.</span>
+          <span class="lang-works"><span class="lang-works-label">проекты</span><a href="https://github.com/greqx/pcmx" target="_blank" rel="noopener noreferrer">pcmx</a>, <a href="https://github.com/greqx/overwinlay" target="_blank" rel="noopener noreferrer">overwinlay</a>, <a href="https://github.com/greqx/32tun" target="_blank" rel="noopener noreferrer">32tun</a>, <a href="https://github.com/greqx/shareq" target="_blank" rel="noopener noreferrer">shareq</a></span>
+        </li>
+        <li class="lang-row">
+          <span class="lang-name">Go</span>
+          <span class="lang-note">Бэкенд, CLI и TUI.</span>
+          <span class="lang-works"><span class="lang-works-label">проекты</span><a href="https://github.com/greqx/gorrent" target="_blank" rel="noopener noreferrer">gorrent</a>, <a href="https://github.com/greqx/pathfinder" target="_blank" rel="noopener noreferrer">pathfinder</a></span>
+        </li>
+        <li class="lang-row">
+          <span class="lang-name">Python</span>
+          <span class="lang-note">Автоматизация, ML, скрипты.</span>
+          <span class="lang-works"><span class="lang-works-label">проекты</span><a href="https://github.com/greqx/midia" target="_blank" rel="noopener noreferrer">midia</a></span>
+        </li>
+      </ul>
+    </div>
+  </section>
 
-  /* строка с курсором, в которую печатает "пользователь" */
-  let live = null;
+  <section class="section projects" id="projects" aria-labelledby="h-projects">
+    <div class="wrap">
+      <div class="proj-head">
+        <h2 id="h-projects">Проекты<span class="accent">.</span></h2>
+        <p>Семь проектов с GitHub. <span class="proj-hint">Наведи на строку, чтобы увидеть превью. </span>Клик откроет репозиторий.</p>
+      </div>
+      <div class="proj-grid">
+        <ol class="proj-list" id="proj-list">
+          <li><a class="proj-row is-current" href="https://github.com/greqx/pcmx" target="_blank" rel="noopener noreferrer" data-project="pcmx">
+            <span class="proj-main"><span class="proj-name">pcmx</span><span class="proj-desc">Музыкальный плеер с поддержкой папок-плейлистов.</span></span>
+            <span class="proj-meta"><span class="proj-lang">C++</span><svg class="proj-arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M4.5 3H11v6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></span>
+          </a></li>
+          <li><a class="proj-row" href="https://github.com/greqx/midia" target="_blank" rel="noopener noreferrer" data-project="midia">
+            <span class="proj-main"><span class="proj-name">midia</span><span class="proj-desc">Трансформер, который пишет фортепианные лупы в стиле старых игр.</span></span>
+            <span class="proj-meta"><span class="proj-lang">Python</span><svg class="proj-arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M4.5 3H11v6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></span>
+          </a></li>
+          <li><a class="proj-row" href="https://github.com/greqx/overwinlay" target="_blank" rel="noopener noreferrer" data-project="overwinlay">
+            <span class="proj-main"><span class="proj-name">overwinlay</span><span class="proj-desc">Оверлей для Windows с виджетами поверх всех окон.</span></span>
+            <span class="proj-meta"><span class="proj-lang">C++</span><svg class="proj-arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M4.5 3H11v6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></span>
+          </a></li>
+          <li><a class="proj-row" href="https://github.com/greqx/gorrent" target="_blank" rel="noopener noreferrer" data-project="gorrent">
+            <span class="proj-main"><span class="proj-name">gorrent</span><span class="proj-desc">Терминальный торрент-клиент.</span></span>
+            <span class="proj-meta"><span class="proj-lang">Go</span><svg class="proj-arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M4.5 3H11v6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></span>
+          </a></li>
+          <li><a class="proj-row" href="https://github.com/greqx/32tun" target="_blank" rel="noopener noreferrer" data-project="32tun">
+            <span class="proj-main"><span class="proj-name">32tun</span><span class="proj-desc">Крошечный VPN-клиент для Windows.</span></span>
+            <span class="proj-meta"><span class="proj-lang">C++</span><svg class="proj-arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M4.5 3H11v6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></span>
+          </a></li>
+          <li><a class="proj-row" href="https://github.com/greqx/shareq" target="_blank" rel="noopener noreferrer" data-project="shareq">
+            <span class="proj-main"><span class="proj-name">shareq</span><span class="proj-desc">Раздаёт файлы по QR-коду.</span></span>
+            <span class="proj-meta"><span class="proj-lang">C++</span><svg class="proj-arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M4.5 3H11v6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></span>
+          </a></li>
+          <li><a class="proj-row" href="https://github.com/greqx/pathfinder" target="_blank" rel="noopener noreferrer" data-project="pathfinder">
+            <span class="proj-main"><span class="proj-name">pathfinder</span><span class="proj-desc">Консольный визуализатор поиска пути.</span></span>
+            <span class="proj-meta"><span class="proj-lang">Go</span><svg class="proj-arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M4.5 3H11v6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></span>
+          </a></li>
+        </ol>
 
-  function newLive(){
-    const el = document.createElement('div');
-    el.className = 'ln live';
-    el.innerHTML = PROMPT + '<span class="cmd"></span><span class="cursor" aria-hidden="true"></span>';
-    body.appendChild(el);
-    live = el;
-    scrollDown();
-  }
+        <aside class="preview" id="preview" aria-label="Превью проекта">
+          <div class="preview-media" id="pv-media">
+            <div class="poster" style="--pc:#e9a25f">
+              <span class="poster-top">C++</span>
+              <span class="poster-glyph" aria-hidden="true">C++</span>
+              <div class="poster-bottom"><strong>pcmx</strong><span>Квадратный аудиоплеер для Linux на Qt 6.</span></div>
+            </div>
+          </div>
+          <p class="preview-text" id="pv-text">Минималистичный квадратный аудиоплеер для Linux на Qt 6 Quick/QML. Папки добавляются как плейлисты; поддерживаются MP3, FLAC, OGG, Opus, M4A, AAC и WAV. Собирается скриптом build.sh.</p>
+          <p class="preview-url" id="pv-url">github.com/greqx/pcmx</p>
+        </aside>
+      </div>
+    </div>
+  </section>
 
-  function out(html){
-    const p = document.createElement('p');
-    p.className = 'out';
-    p.innerHTML = html;
-    body.insertBefore(p, live);
-    scrollDown();
-  }
+  <section class="section midia" id="midia" aria-labelledby="h-midia">
+    <div class="wrap midia-grid">
+      <div class="midia-copy">
+        <h2 id="h-midia">midia пишет музыку<span class="accent">.</span></h2>
+        <p class="lead">Трансформер-декодер на 3,34 млн параметров, обученный с нуля на локальной коллекции MIDI. Пишет фортепианные лупы на 8–16 тактов в стиле старых игровых саундтреков.</p>
+        <p>Внутри четыре слоя шириной 256 и контекст на 1024 токена. Нота раскладывается на два токена, высота со скоростью и длительность. Модель предсказывает следующий токен, а готовый луп записывается в MIDI на 120 bpm.</p>
+        <p class="midia-src"><a href="https://github.com/greqx/midia" target="_blank" rel="noopener noreferrer">Исходники и README на GitHub</a></p>
+      </div>
+      <div class="player">
+        <p class="player-label" id="tracks-label">демо из папки demo</p>
+        <div class="tracks" role="group" aria-labelledby="tracks-label">
+          <button type="button" class="track is-active" data-src="assets/audio/01-bass-walk.mp3" aria-pressed="true"><span class="track-num">01</span> bass_walk</button>
+          <button type="button" class="track" data-src="assets/audio/02-full-range.mp3" aria-pressed="false"><span class="track-num">02</span> full_range</button>
+          <button type="button" class="track" data-src="assets/audio/03-slow-chords.mp3" aria-pressed="false"><span class="track-num">03</span> slow_chords</button>
+        </div>
+        <audio id="midia-audio" controls preload="none" src="assets/audio/01-bass-walk.mp3"></audio>
+        <p class="player-note">Три лупа, которые midia сгенерировала сама.</p>
+      </div>
+    </div>
+  </section>
 
-  /* файлы */
-  const files = {
-    'contact.txt':
-      'email:  <a href="mailto:hello@greqx.site">greqwx@icloud.com</a>\n' +
-      'github: <a href="https://github.com/greqwx" target="_blank" rel="noopener">github.com/greqx</a>',
-    'projects.txt':
-      'pcmx\n' +
-      'midia\n' +
-      '32tun',
-    'stack.txt':
-      'C++ - системный уровень и основа\n' +
-      'Go - бекенд, CLI/TUI\n' +
-      'Python - автоматизация, ML, скрипты\n' +
-      'Omarchy - главная система'
-  };
+  <section class="section env" id="env" aria-labelledby="h-env">
+    <div class="wrap env-grid">
+      <div class="env-copy">
+        <h2 id="h-env">Рабочая среда<span class="accent">.</span></h2>
+        <p class="lead">Основная система: Omarchy на Arch Linux. Оконный менеджер Hyprland на Wayland, терминал Ghostty, оболочка zsh.</p>
+        <p class="env-note">Те же данные покажет команда <a class="inline-cmd" href="#terminal" data-cmd="neofetch">neofetch</a> в терминале ниже.</p>
+      </div>
+      <dl class="spec">
+        <div><dt>Система</dt><dd>Omarchy Linux (Arch)</dd></div>
+        <div><dt>Оконный менеджер</dt><dd>Hyprland (Wayland)</dd></div>
+        <div><dt>Терминал и оболочка</dt><dd>Ghostty, zsh 5.9</dd></div>
+        <div><dt>Процессор</dt><dd>Intel Core i3-9100F, 4 ядра, 3.60 GHz</dd></div>
+        <div><dt>Видеокарта</dt><dd>NVIDIA GeForce GTX 1650</dd></div>
+        <div><dt>Память</dt><dd>16 ГБ</dd></div>
+        <div><dt>Локаль</dt><dd>ru_RU.UTF-8</dd></div>
+      </dl>
+    </div>
+  </section>
 
-  /* neofetch */
-  const LOGO = [
-    '  ▄▄▄▄▄▄▄ ',
-    ' █████████',
-    '███▀   ▀▀ ',
-    '███       ',
-    '███  ▄▄▄▄▄',
-    '███  █████',
-    '███▄   ███',
-    ' █████████',
-    '  ▀▀▀▀▀▀▀ '
-  ];
+  <section class="section terminal-sec" id="terminal" aria-labelledby="h-terminal">
+    <div class="wrap">
+      <div class="term-head">
+        <h2 id="h-terminal">Терминал<span class="accent">.</span></h2>
+        <p>Набери <code>help</code> и нажми Enter. Работают <code>whoami</code>, <code>cat</code>, <code>ls</code>, <code>neofetch</code>, <code>projects</code>, <code>contact</code> и <code>clear</code>.</p>
+      </div>
+      <div class="term" id="term">
+        <div class="term-bar" aria-hidden="true">
+          <span class="tdot"></span><span class="tdot"></span><span class="tdot"></span>
+          <span class="term-title">greg@greqx: ~</span>
+          <span class="term-shell">zsh</span>
+        </div>
+        <div class="term-body" id="term-body">
+          <div class="term-out" id="term-out" role="log" aria-live="polite" aria-label="Вывод терминала">
+            <p class="term-line term-welcome">Добро пожаловать. Набери <b>help</b>, чтобы увидеть команды.</p>
+          </div>
+          <form class="term-form" id="term-form" autocomplete="off">
+            <label class="term-prompt" for="term-input"><span class="p-user">greg</span><span class="p-at">@</span><span class="p-host">greqx</span><span class="p-at">:</span><span class="p-path">~</span><span class="p-at">$</span></label>
+            <input class="term-input" id="term-input" name="cmd" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" aria-label="Команда терминала" placeholder="help">
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  function gradient(i, n){
-    const a = [0x5f,0xd9,0x7a], b = [0x6a,0xb0,0xf3];
-    const t = n > 1 ? i / (n - 1) : 0;
-    return 'rgb(' + a.map((v, k) => Math.round(v + (b[k] - v) * t)).join(',') + ')';
-  }
+  <section class="section contact" id="contact" aria-labelledby="h-contact">
+    <div class="wrap">
+      <h2 id="h-contact">Написать<span class="accent">.</span></h2>
+      <a class="contact-mail" href="mailto:greqwx@icloud.com">greqwx@icloud.com</a>
+      <p class="contact-gh"><span>GitHub</span><a href="https://github.com/greqx" target="_blank" rel="noopener noreferrer">github.com/greqx</a></p>
+    </div>
+  </section>
 
-  function neofetch(){
-    const rows = [
-      ['OS',         'Omarchy Linux (Arch)'],
-      ['Host',       'B365M DS3H'],
-      ['Kernel',     '6.12.4-arch1-1'],
-      ['Uptime',     '3 hours, 26 mins'],
-      ['Packages',   '1187 (pacman), 12 (flatpak)'],
-      ['Shell',      'zsh 5.9'],
-      ['Resolution', screen.width + 'x' + screen.height],
-      ['DE',         'Hyprland'],
-      ['WM',         'Hyprland (Wayland)'],
-      ['Terminal',   'kitty'],
-      ['CPU',        'Intel Core i3-9100F (4) @ 3.60GHz'],
-      ['GPU',        'NVIDIA GeForce GTX 1650'],
-      ['Memory',     '6.1GiB / 15.6GiB'],
-      ['Disk',       '214G / 931G (23%)'],
-      ['Locale',     'ru_RU.UTF-8']
-    ];
+</main>
 
-    const logo = LOGO.map((l, i) =>
-      '<span style="color:' + gradient(i, LOGO.length) + '">' + l + '</span>'
-    ).join('\n');
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p>© 2026 Greg</p>
+    <p><a href="license.txt">MIT</a></p>
+  </div>
+</footer>
 
-    const info = rows.map(([k, v]) =>
-      '<div class="row"><span class="k">' + k + '</span><span class="v">' + esc(v) + '</span></div>'
-    ).join('');
-
-    const swatch = ['#ff5f56','#ffbd2e','#5fd97a','#6ab0f3','#c792ea','#2ac3de']
-      .map(c => '<span class="sw" style="background:' + c + '"></span>').join('');
-
-    const el = document.createElement('div');
-    el.className = 'ff';
-    el.innerHTML =
-      '<div class="logo">' + logo + '</div>' +
-      '<div class="info">' +
-        '<div class="head">greg<span class="at">@</span>greqx</div>' +
-        '<div class="rule">───────────</div>' +
-        info +
-        '<div style="margin-top:4px">' + swatch + '</div>' +
-      '</div>';
-    body.insertBefore(el, live);
-    scrollDown();
-  }
-
-  /* команды */
-  const commands = {
-    neofetch,
-    whoami(){
-      out('Привет! Я Greg, я делаю программное обеспечение!\n' +
-          'В основном я использую C++, а также Go и Python.\n' +
-          'Хочу изучить машинное обучение. Уже есть прогресс.');
-    },
-    cat(arg){
-      const name = (arg || '').replace(/^\.\//, '').replace(/^~\//, '').replace(/\/+$/, '');
-      if(files[name]) return out(files[name]);
-      out('<span style="color:#ff7b72">cat: ' + esc(arg) + ': No such file or directory</span>');
-    }
-  };
-  commands['fastfetch'] = commands.neofetch;
-  commands['ff'] = commands.neofetch;
-
-  function execute(text){
-    const parts = text.split(/\s+/);
-    const name = parts[0].toLowerCase();
-    const rest = text.slice(parts[0].length).trim();
-    if(commands[name]) commands[name](rest);
-  }
-
-  /* автопечать */
-  async function typeCommand(text){
-    const cmd = live.querySelector('.cmd');
-
-    for(const ch of text){
-      cmd.textContent += ch;
-      scrollDown();
-      // быстрее обычного человека: ~35-60 мс на символ
-      await sleep(34 + Math.random() * 26);
-    }
-
-    await sleep(280);
-
-    live.querySelector('.cursor').remove();
-    newLive();
-    execute(text);
-
-    await sleep(700 + Math.random() * 400);
-  }
-
-  async function play(){
-    await sleep(500);
-    for(const cmd of SCRIPT) await typeCommand(cmd);
-  }
-
-  newLive();
-  play();
-})();
-</script>
-
+<script src="assets/app.js" defer></script>
 </body>
 </html>
